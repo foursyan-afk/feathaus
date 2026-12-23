@@ -441,7 +441,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <sc-if value="{{p.hasPhoto}}" hint-placeholder-val="{{false}}"><div style="aspect-ratio: 4 / 3; border-radius: 4px; background: {{p.photo}}; box-shadow: inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.08)"></div></sc-if>
 <sc-if value="{{p.hasTrack}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 4px; background: var(--c262D31,#262D31); box-shadow: inset 0 0 0 1px var(--c30383E,#30383E)"><div style="width: 36px; height: 36px; flex: none; border-radius: 3px; background: {{p.photo}}"></div><div style="flex: 1; min-width: 0"><div style="font: 700 14px 'Golos Text', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.track}}</div><div style="font: 500 12px 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC)">демка прикреплена к посту</div></div><span class="flpad" style="width: 40px; height: 40px; flex: none; border-radius: 5px; background: var(--cB6F27A,#B6F27A); display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="var(--c1E2428,#1E2428)"></path></svg></span></div></sc-if>
 </div>
-<div style="display: flex; gap: 6px; padding: 0 8px 8px"><button class="flb" onClick="{{p.like}}" aria-label="лайк" aria-pressed="{{p.likeOn}}" style="height: 40px; padding: 0 12px; border: 0; color: {{p.likeCol}}; display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace; text-shadow: {{p.likeGlow}}"><svg class="{{p.likePop}}" width="18" height="18" viewBox="0 0 24 24" fill="{{p.likeFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"></path></svg>{{p.likes}}</button><span class="flb" style="{{liveHide}}height: 40px; padding: 0 12px; color: var(--cD0D7DC,#D0D7DC); display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>{{p.cms}}</span></div>
+<div style="display: flex; gap: 6px; padding: 0 8px 8px"><button class="flb" onClick="{{p.like}}" aria-label="лайк" aria-pressed="{{p.likeOn}}" style="height: 40px; padding: 0 12px; border: 0; color: {{p.likeCol}}; display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace; text-shadow: {{p.likeGlow}}"><svg class="{{p.likePop}}" width="18" height="18" viewBox="0 0 24 24" fill="{{p.likeFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"></path></svg>{{p.likes}}</button><button class="flb" onClick="{{p.cmToggle}}" aria-label="комменты" aria-pressed="{{p.cmOn}}" style="height: 40px; padding: 0 12px; border: 0; color: {{p.cmCol}}; display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>{{p.cms}}</button></div><sc-if value="{{p.cmOpen}}" hint-placeholder-val="{{false}}"><div style="margin: 0 8px 8px; padding: 8px; border-radius: 5px; background: var(--c1A1F22,#1A1F22); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.7); display: flex; flex-direction: column; gap: 10px"><sc-if value="{{p.cmEmpty}}" hint-placeholder-val="{{false}}"><div style="padding: 4px; font: 500 13px 'Golos Text', sans-serif; color: var(--c97A2AB,#97A2AB)">{{p.cmEmptyText}}</div></sc-if><sc-for list="{{p.cmList}}" as="c" hint-placeholder-count="2"><div style="display: flex; gap: 8px; align-items: flex-start; padding-left: {{c.pad}}"><button onClick="{{c.open}}" aria-label="профиль {{c.who}}" style="width: 28px; height: 28px; flex: none; margin-top: 2px; padding: 0; border: 0; border-radius: 50%; background: {{c.av}}; display: grid; place-items: center; font: 800 11px 'Exo 2', sans-serif; color: var(--cF4F7F9,#F4F7F9)">{{c.ini}}</button><button onClick="{{c.reply}}" aria-label="ответить {{c.who}}" style="flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer"><div style="display: flex; gap: 8px; align-items: baseline"><span style="font: 800 13px 'Exo 2', sans-serif; color: var(--cE3E8EC,#E3E8EC)">{{c.who}}</span><span style="font: 600 13px/1 Handjet, monospace; color: var(--c97A2AB,#97A2AB)">{{c.ago}}</span></div><div style="margin-top: 2px; font: 400 14px/1.4 'Golos Text', sans-serif; color: var(--cD8DEE2,#D8DEE2); overflow-wrap: anywhere"><span style="color: var(--cB6F27A,#B6F27A); font-weight: 600">{{c.replyLine}}</span>{{c.text}}</div><div style="margin-top: 3px; font: 600 12px 'Golos Text', sans-serif; color: var(--c97A2AB,#97A2AB)">ответить</div></button></div></sc-for><sc-if value="{{p.cmReplying}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: -6px; padding-left: 4px; font: 600 13px 'Golos Text', sans-serif; color: var(--cB6F27A,#B6F27A)"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">↩ ответ {{p.cmReplyWho}}</span><button onClick="{{p.cmReplyCancel}}" aria-label="отменить ответ" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; background: transparent; color: var(--c97A2AB,#97A2AB); font: 700 16px 'Golos Text', sans-serif">✕</button></div></sc-if><div style="display: flex; gap: 6px; align-items: center"><input class="flbare" data-pc="{{p.id}}" value="{{p.cmDraft}}" onChange="{{p.onCm}}" placeholder="{{p.cmHint}}" aria-label="коммент к посту" maxlength="300" autocomplete="off" enterkeyhint="send" style="flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--c262D31,#262D31); color: var(--cE3E8EC,#E3E8EC); font: 500 16px 'Golos Text', sans-serif"><button class="flk" onClick="{{p.cmSend}}" aria-label="отправить коммент" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: {{p.cmSendBg}}; color: var(--c1E2428,#1E2428); font: 800 18px 'Golos Text', sans-serif">↑</button></div></div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -1129,9 +1129,9 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 </sc-if>
 
 <sc-if value="{{coachOpen}}" hint-placeholder-val="{{false}}">
-<div class="sheetbg" style="position: absolute; inset: 0; z-index: 41; background: {{coachDim}}; transition: background .3s ease">
+<div class="sheetbg" style="position: absolute; inset: 0; z-index: 41; pointer-events: {{coachPe}}; background: {{coachDim}}; transition: background .3s ease">
 <div aria-hidden="true" style="position: absolute; left: 12px; right: 12px; top: 10px; display: flex; gap: 4px; z-index: 2"><sc-for list="{{coachSegs}}" as="g" hint-placeholder-count="11"><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(var(--r255-255-255,255,255,255),0.18); overflow: hidden"><span class="{{g.cls}}" style="display: block; height: 3px; width: {{g.w}}; border-radius: 2px; background: var(--cB6F27A,#B6F27A); box-shadow: 0 0 6px rgba(var(--r182-242-122,182,242,122),0.7)"></span></span></sc-for></div>
-<div style="position: absolute; left: 20px; right: 20px; top: {{coachTop}}; bottom: {{coachBot}}; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<div style="position: absolute; left: 20px; right: 20px; pointer-events: auto; top: {{coachTop}}; bottom: {{coachBot}}; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
 <sc-if value="{{cSwipe}}" hint-placeholder-val="{{true}}"><div class="cswipe" aria-hidden="true" style="display: flex; gap: 10px; font: 600 19px/1 Handjet, monospace"><span style="padding: 8px 10px; border: 2px solid var(--cAAB4BC,#AAB4BC); border-radius: 10px; color: var(--cAAB4BC,#AAB4BC)">‹ СКИП</span><span style="padding: 8px 10px; border: 2px solid var(--cB6F27A,#B6F27A); border-radius: 10px; color: var(--cB6F27A,#B6F27A); box-shadow: 0 0 16px rgba(var(--r182-242-122,182,242,122),0.25)">МЯСО ›</span></div></sc-if>
 <sc-if value="{{cTap}}" hint-placeholder-val="{{false}}"><div class="ctap" aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--cB6F27A,#B6F27A); background: rgba(var(--r182-242-122,182,242,122),0.12)"></div></sc-if>
 <sc-if value="{{cKnob}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 12px">
@@ -1529,6 +1529,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       syncInv();
       var st = { ob: null, faceOnly: false, di: 0, mode: 'tracks' };
       if (q) { st.tab = 'chats'; st.sub = 'fits'; }
+      if (/[?&]tab=posts/.test(location.search)) { st.tab = 'feed'; st.mode = 'posts'; }
       var u = /^u_(.+)$/.exec((W && W.initDataUnsafe && W.initDataUnsafe.start_param) || '');
       if (u) st.artist = decodeURIComponent(u[1]);
       app.setState(st); rr();
@@ -2018,7 +2019,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     return PO.map(function (p) {
       var w = p.who || { nick: '?', ini: '?' };
       return { id: p.id, who: w.nick, ini: w.av ? '' : w.ini, av: w.av ? 'url(' + w.av + ') center/cover' : colorOf(w.nick), ago: agoL(p.created), text: p.text,
-        likes: p.likes - (p.myLike ? 1 : 0), myLike: p.myLike, cms: 0, hasPhoto: !!p.photo, photo: p.photo ? 'url(' + p.photo + ') center/cover' : '', mine: p.mine };
+        likes: p.likes - (p.myLike ? 1 : 0), myLike: p.myLike, cms: p.cms || 0, hasPhoto: !!p.photo, photo: p.photo ? 'url(' + p.photo + ') center/cover' : '', mine: p.mine };
     });
   };
   L.postPhoto = function () { return PP && PP.url; };
@@ -2034,6 +2035,34 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       .catch(fail).then(function () { delete busy.post; });
   };
   L.postLike = function (id, on) { api('post_like', { id: id, on: on }).catch(fail); };
+
+  // комменты к постам: грузятся, когда открываешь ветку
+  var PCM = {};
+  // ветки: коммент, под ним все ответы на него (и ответы на ответы) по времени
+  L.postCms = function (id) {
+    var all = PCM[id] || [], by = {}, out = [];
+    all.forEach(function (c) { by[c.id] = c; });
+    function root(c) { var r = c, n = 0; while (r.replyTo && by[r.replyTo] && n++ < 50) r = by[r.replyTo]; return r.id; }
+    var kids = {};
+    all.forEach(function (c) { if (c.replyTo && by[c.replyTo]) (kids[root(c)] = kids[root(c)] || []).push(c); });
+    function row(c, sub) {
+      var w = c.who || { nick: '?', ini: '?' };
+      return { id: c.id, sub: sub, replyWho: sub ? c.replyWho : null, who: w.nick, ini: w.av ? '' : w.ini, av: w.av ? 'url(' + w.av + ') center/cover' : colorOf(w.nick), ago: agoL(c.created), text: c.text, mine: c.mine };
+    }
+    all.forEach(function (c) {
+      if (c.replyTo && by[c.replyTo]) return;
+      out.push(row(c, false));
+      (kids[c.id] || []).forEach(function (k) { out.push(row(k, true)); });
+    });
+    return out;
+  };
+  L.postCmsReady = function (id) { return !!PCM[id]; };
+  L.postCmN = function (id, n) { return PCM[id] ? PCM[id].length : n; };
+  L.postCmsLoad = function (id) { api('post_comments', { id: id }).then(function (r) { PCM[id] = r; r.forEach(function (c) { face(c.who); }); rr(); }).catch(fail); };
+  L.postComment = function (id, tx, replyTo, clr) {
+    if (busy['pc' + id]) return; busy['pc' + id] = 1;
+    api('post_comment', { id: id, text: tx, reply_to: replyTo || null }).then(function (r) { PCM[id] = r; clr(); rr(); }).catch(fail).then(function () { delete busy['pc' + id]; });
+  };
 
   // перетаскивание в студию и посты
   L.dropStudio = function (f, s) {
@@ -2070,7 +2099,17 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     // «ручка» сверху у листов — видно, что их можно стянуть вниз
     '.sheet { position: relative; }',
     '.sheet::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(255,255,255,.22); z-index: 5; pointer-events: none; }',
-    '.fh-drag, .fh-drag * { transition: none !important; }'
+    '.fh-drag, .fh-drag * { transition: none !important; }',
+    // когда печатаешь — без зелёной рамки вокруг поля (у кнопок рамка для клавиатуры остаётся)
+    '#app input:focus, #app input:focus-visible, #app textarea:focus, #app textarea:focus-visible { outline: none !important; }',
+    // облачко статуса в бело-розовой теме: белое с мягкой тенью вместо чёрного
+    '.th-lgt label[aria-label="статус"], .th-lgt label[aria-label="статус"] > span { background: #FFFFFF !important; }',
+    '.th-lgt label[aria-label="статус"] { box-shadow: 0 6px 18px rgba(140, 40, 80, .16), inset 0 0 0 1px rgba(255, 29, 127, .12) !important; }',
+    '.th-lgt label[aria-label="статус"] > span { box-shadow: 0 2px 6px rgba(140, 40, 80, .14); }',
+    '.th-lgt label[aria-label="статус"] input { color: #2E1922 !important; }',
+    '.th-lgt label[aria-label="статус"] input::placeholder { color: #A07386; opacity: 1; }',
+    // окно уже уехало пальцем — своя анимация закрытия приложения не нужна (иначе оно на миг выскакивает снова)
+    'body.fh-swiped .closing, body.fh-swiped .pagedown { visibility: hidden !important; animation: none !important; }'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -2161,7 +2200,15 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       p.style.transform = 'translateY(' + (h + 40) + 'px)';
       if (g.bg) { g.bg.style.transition = 'opacity .2s ease'; g.bg.style.opacity = '0'; }
       var c = closerOf(p);
-      setTimeout(function () { if (c) c.click(); }, 170);
+      setTimeout(function () {
+        document.body.classList.add('fh-swiped');
+        if (c) c.click();
+        // после закрытия окно пропадает из разметки; если оно осталось (закрытие не сработало) — вернуть как было
+        setTimeout(function () {
+          document.body.classList.remove('fh-swiped');
+          if (p.isConnected) { p.style.transition = ''; p.style.transform = ''; if (g.bg) { g.bg.style.transition = ''; g.bg.style.opacity = ''; } }
+        }, 420);
+      }, 170);
     } else {
       p.style.transition = 'transform .22s cubic-bezier(.2,.9,.25,1)';
       p.style.transform = '';
@@ -2341,7 +2388,7 @@ class Component extends DCLogic {
       const lk = s.plikes[p.id] !== undefined ? !!s.plikes[p.id] : !!p.myLike;
       return { ...p, hasPhoto: !!p.hasPhoto, hasTrack: !!p.hasTrack, likes: p.likes + (lk ? 1 : 0),
         like: () => set({ _pl: FHL.on && FHL.postLike(p.id, !lk), plikes: { ...s.plikes, [p.id]: !lk }, plPop: { ...(s.plPop || {}), [p.id]: ((s.plPop || {})[p.id] || 0) + 1 } }), likeBg: lk ? '#1E2A35' : 'var(--c323A40,#323A40)', likeCol: lk ? OR : INK, likeFill: lk ? 'currentColor' : 'none', likeOn: lk ? 'true' : 'false', likeGlow: lk ? GG(p.likes + 1, 60) : 'none', likePop: (s.plPop || {})[p.id] ? ((s.plPop[p.id] % 2) ? 'pop' : 'pop2') : '',
-        delay: (k * 0.05).toFixed(2) + 's', openLabel: 'профиль ' + p.who, open: () => { if (/^m/.test(p.id) || p.mine) set({ tab: 'me' }); else if (AVC[p.who]) set({ artist: p.who, aUnder: false }); } };
+        delay: (k * 0.05).toFixed(2) + 's', ...(() => { const op = !!(s.pcOpen || {})[p.id], dr = (s.pcDraft || {})[p.id] || '', me = (s.obNick || '').trim() || 'твой_ник'; const L0 = FHL.on ? FHL.postCms(p.id) : ((s.pcMock || {})[p.id] || []); const setDr = (v) => set({ pcDraft: { ...(s.pcDraft || {}), [p.id]: v } }); const rp = (s.pcReply || {})[p.id] || null; const setRp = (v) => set({ pcReply: { ...(s.pcReply || {}), [p.id]: v } }); return { cmOpen: op, cmOn: op ? 'true' : 'false', cmCol: op ? OR : 'var(--cD0D7DC,#D0D7DC)', cms: FHL.on ? FHL.postCmN(p.id, p.cms) : p.cms + L0.length, cmEmpty: op && !L0.length, cmEmptyText: FHL.on && !FHL.postCmsReady(p.id) ? 'загружаю…' : 'пока тихо. напиши первым', cmReplying: !!rp, cmReplyWho: rp ? rp.who : '', cmReplyCancel: () => setRp(null), cmHint: rp ? 'ответ ' + rp.who + '…' : 'коммент…', cmList: L0.map((c, ci) => ({ ...c, pad: c.sub ? '36px' : '0px', replyLine: c.replyWho ? '@' + c.replyWho + ' ' : '', reply: () => { setRp({ id: c.id || ci, who: c.who }); setTimeout(() => { const el = [...document.querySelectorAll('input[data-pc]')].find((e) => e.dataset.pc === String(p.id)); if (el) el.focus(); }, 60); }, open: () => { if (c.mine) set({ tab: 'me' }); else if (FHL.on || AVC[c.who]) set({ artist: c.who, aUnder: false }); } })), cmDraft: dr, onCm: (e) => setDr(e.target.value), cmSendBg: dr.trim() ? 'var(--cB6F27A,#B6F27A)' : 'var(--c56616A,#56616A)', cmToggle: () => { if (!op && FHL.on) FHL.postCmsLoad(p.id); set({ pcOpen: { ...(s.pcOpen || {}), [p.id]: !op } }); }, cmSend: () => { const tx = dr.trim(); if (!tx) return; if (FHL.on) return FHL.postComment(p.id, tx, rp && rp.id, () => set({ pcDraft: { ...(s.pcDraft || {}), [p.id]: '' }, pcReply: { ...(s.pcReply || {}), [p.id]: null } })); const nc = { id: 'mc' + Date.now(), who: me, ini: me[0].toUpperCase(), av: s.meAv || 'var(--c4A545C,#4A545C)', ago: 'сейчас', text: tx, mine: true, sub: !!rp, replyWho: rp ? rp.who : null }; const at = rp ? (() => { let k = L0.findIndex((x) => x.id === rp.id); if (k < 0) return L0.length; k++; while (k < L0.length && L0[k].sub) k++; return k; })() : L0.length; set({ pcDraft: { ...(s.pcDraft || {}), [p.id]: '' }, pcReply: { ...(s.pcReply || {}), [p.id]: null }, pcMock: { ...(s.pcMock || {}), [p.id]: L0.slice(0, at).concat([nc], L0.slice(at)) } }); } }; })(), openLabel: 'профиль ' + p.who, open: () => { if (/^m/.test(p.id) || p.mine) set({ tab: 'me' }); else if (AVC[p.who]) set({ artist: p.who, aUnder: false }); } };
     });
     const CH = FHL.on ? FHL.chart() : [
       ['бит №14 (v2)', 'kosmo', 'radial-gradient(circle at 30% 30%,#B3122E,#2A0008 60%,#000)', '▲ 2'],
@@ -2700,8 +2747,8 @@ class Component extends DCLogic {
           ['форс — чарт недели', 'топ-8 демок по прослушиваниям и лайкам. обновляется раз в неделю — попади в восьмёрку.', 'auto', 'down', 1, -75],
           ['фиты', 'тут твои фиты и запросы. позвали — примешь, и вас обоих перекинет в Telegram.', 'auto', 'down', 1, 75],
           ['профиль и настройки', 'твой вкус, прослушивания и биты. «настройки» на баннере — тема и уведомления. «изменить» справа — ник, ава и баннер.', '97px', 'up', 1, -118],
-          ['твоя очередь', '+ внизу — залить демку, бит, работу до/после или пост. отдай демку на растерзание. пересмотреть обучение можно в любой момент — кнопка в самом низу профиля.', 'auto', 'down', 0, 0]
-        ], c = s.coach, cc = CO[c] || CO[0], CSC = { 2: { ot: dk0.id, cdraft: '' }, 3: { ot: dk0.id, lyrOpen: true }, 4: { ot: dk0.id }, 5: { ot: dk0.id }, 7: { tab: 'chart' }, 8: { tab: 'chats' }, 9: { tab: 'me' } }, CGO = (p) => ({ coach: p, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks', ...(CSC[p] || {}) }), CEND = { coach: null, ot: null, lyrOpen: false, tab: 'feed', mode: 'tracks' };        return {
+          ['темы', 'четыре темы: стандарт, полночь, фиолет и бело-розовая. тапни любую — приложение сразу перекрасится. сменить можно в любой момент: профиль → «настройки».', 'calc(100% - 240px)', 'none', 1, 0], ['твоя очередь', '+ внизу — залить демку, бит, работу до/после или пост. отдай демку на растерзание. пересмотреть обучение можно в любой момент — кнопка в самом низу профиля.', 'auto', 'down', 0, 0]
+        ], c = s.coach, cc = CO[c] || CO[0], CSC = { 2: { ot: dk0.id, cdraft: '' }, 3: { ot: dk0.id, lyrOpen: true }, 4: { ot: dk0.id }, 5: { ot: dk0.id }, 7: { tab: 'chart' }, 8: { tab: 'chats' }, 9: { tab: 'me' }, 10: { tab: 'me', setOpen: true } }, CGO = (p) => ({ coach: p, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks', ...(CSC[p] || {}) }), CEND = { coach: null, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks' };        return {
           obOpen: ob !== null && ob !== undefined, ob0: ob === 0, ob1: ob === 1, ob2: ob === 3, ob3: ob === 4, ob4: ob === 5, obFace: ob === 2, obShowTop: ob >= 1 && ob <= 4,
           obBnBg: BN[bi][1], obBnVid: false, obAvBg: avBg, obIni: avIni, obAvPop: (s.obAvK || 0) % 2 ? 'pop' : 'pop2',
           obBns: BN.map((b, k) => { const upl = k === 3, has = !!s.obBnUp; return { name: upl ? 'загрузить свой баннер' : 'баннер ' + b[0].toLowerCase(), tag: upl ? (has ? 'СВОЁ' : '+ СВОЁ') : b[0], bg: upl && !has ? 'transparent' : b[1], bd: upl && !has ? '1px dashed rgba(var(--r255-255-255,255,255,255),0.24)' : '0', on: k === bi ? 'true' : 'false', ring: k === bi ? ringOn : 'inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.1)', pick: () => { if (upl && FHL.on) return FHL.pickBn(() => this.setState({ obBn: 3, obBnUp: true })); if (upl) { set({ obBn: 3, obBnUp: true }); toast('откроем галерею — выбери фото, обрежем под баннер'); } else set({ obBn: k }); } }; }),
@@ -2726,7 +2773,7 @@ class Component extends DCLogic {
           cSwipe: cc[3] === 'sw', cTap: cc[3] === 'tap', cUp: cc[3] === 'up', cDown: cc[3] === 'down', cKnob: cc[3] === 'knob',
           coachBtn: c === CO.length - 1 ? 'понял' : 'дальше', coachNext: () => set(c >= CO.length - 1 ? CEND : CGO(c + 1)), coachSkip: () => set(CEND), coachSegs: CO.map((x, i) => ({ w: i <= (c || 0) ? '100%' : '0%', cls: i === (c || 0) ? ((c || 0) % 2 ? 'segA' : 'segB') : '' })), coachCardCls: (c || 0) % 2 ? 'cardA' : 'cardB', coachHasPrev: (c || 0) > 0,
           coachPrev: () => set(CGO(Math.max(0, (c || 0) - 1))),
-          coachDim: cc[4] ? 'rgba(var(--r30-36-40,30,36,40),0.5)' : 'rgba(var(--r30-36-40,30,36,40),0.82)'
+          coachPe: c === 10 ? 'none' : 'auto', coachDim: cc[4] ? 'rgba(var(--r30-36-40,30,36,40),0.5)' : 'rgba(var(--r30-36-40,30,36,40),0.82)'
         };
       })(),
       ...(() => {
