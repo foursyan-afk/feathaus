@@ -277,8 +277,8 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <div class="tabin" style="padding: 0 16px 24px; display: flex; flex-direction: column">
 <sc-if value="{{showTracks}}" hint-placeholder-val="{{true}}"><button onClick="{{openMore}}" aria-label="открыть страницу демки" class="flhint">тап по обложке — <b>играть</b>, свайп вверх — <b>страница демки</b></button></sc-if><div class="fltabs" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 5px; margin-top: 8px; border-radius: 8px; background: var(--c1E2428,#1E2428); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.6), 0 1px rgba(var(--r255-255-255,255,255,255),0.06)">
 <button onClick="{{modeTracks}}" style="height: 36px; width: 100%; padding: 0; border: 0; background: transparent; color: {{mtCol}}; font: 700 15px 'Golos Text', sans-serif; display: flex; justify-content: center"><span class="flseg"><i style="background: {{mtLine}}; box-shadow: 0 0 6px {{mtLine}}, inset 0 0 0 1px rgba(var(--r0-0-0,0,0,0),0.45)"></i>демки</span></button>
-<button onClick="{{modeStudio}}" style="{{liveHide}}height: 36px; width: 100%; padding: 0; border: 0; background: transparent; color: {{msCol}}; font: 700 15px 'Golos Text', sans-serif; display: flex; justify-content: center"><span class="flseg"><i style="background: {{msLine}}; box-shadow: 0 0 6px {{msLine}}, inset 0 0 0 1px rgba(var(--r0-0-0,0,0,0),0.45)"></i>студия</span></button>
-<button onClick="{{modePosts}}" style="{{liveHide}}height: 36px; width: 100%; padding: 0; border: 0; background: transparent; color: {{mpCol}}; font: 700 15px 'Golos Text', sans-serif; display: flex; justify-content: center"><span class="flseg"><i style="background: {{mpLine}}; box-shadow: 0 0 6px {{mpLine}}, inset 0 0 0 1px rgba(var(--r0-0-0,0,0,0),0.45)"></i>посты</span></button>
+<button onClick="{{modeStudio}}" style="height: 36px; width: 100%; padding: 0; border: 0; background: transparent; color: {{msCol}}; font: 700 15px 'Golos Text', sans-serif; display: flex; justify-content: center"><span class="flseg"><i style="background: {{msLine}}; box-shadow: 0 0 6px {{msLine}}, inset 0 0 0 1px rgba(var(--r0-0-0,0,0,0),0.45)"></i>студия</span></button>
+<button onClick="{{modePosts}}" style="height: 36px; width: 100%; padding: 0; border: 0; background: transparent; color: {{mpCol}}; font: 700 15px 'Golos Text', sans-serif; display: flex; justify-content: center"><span class="flseg"><i style="background: {{mpLine}}; box-shadow: 0 0 6px {{mpLine}}, inset 0 0 0 1px rgba(var(--r0-0-0,0,0,0),0.45)"></i>посты</span></button>
 </div>
 
 <sc-if value="{{deckEndOn}}" hint-placeholder-val="{{false}}">
@@ -287,7 +287,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <div style="margin-top: 18px; font: 800 26px/1.15 'Exo 2', sans-serif; letter-spacing: -0.5px">ты всё послушал</div>
 <div style="margin-top: 10px; max-width: 260px; font: 500 15px/1.45 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC)">свежие демки подвезут к вечеру. а пока — загляни в форс или залей свою.</div>
 <div style="margin-top: 28px; display: flex; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="font: 600 24px/1 Handjet, monospace; color: {{endLikedCol}}; text-shadow: {{endLikedGlow}}">{{endLiked}}</span><span style="font: 500 12px 'Golos Text', sans-serif; color: var(--c97A2AB,#97A2AB)">жара</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="font: 600 24px/1 Handjet, monospace; color: {{endLikedCol}}; text-shadow: {{endLikedGlow}}">{{endLiked}}</span><span style="font: 500 12px 'Golos Text', sans-serif; color: var(--c97A2AB,#97A2AB)">мясо</span></div>
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="font: 600 24px/1 Handjet, monospace; color: var(--c8C979F,#8C979F)">{{endSkips}}</span><span style="font: 500 12px 'Golos Text', sans-serif; color: var(--c97A2AB,#97A2AB)">скип</span></div>
 </div>
 <button class="flp" onClick="{{endChart}}" style="margin-top: 34px; width: 100%; max-width: 300px; height: 52px; border: 0; border-radius: 6px; background: var(--cB6F27A,#B6F27A); color: var(--c1E2428,#1E2428); font: 800 15px 'Golos Text', sans-serif">открыть форс недели</button>
@@ -304,7 +304,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 </button>
 <button onClick="{{dkFollow}}" class="{{dkFollowPop}} hit flb" style="height: 32px; flex: none; padding: 0 12px; border: 0; color: var(--cE3E8EC,#E3E8EC); font: 700 12px 'Golos Text', sans-serif; display: flex; align-items: center; gap: 7px"><i style="width: 7px; height: 7px; border-radius: 50%; background: {{dkFollowBg}}; box-shadow: 0 0 6px {{dkFollowBg}}, inset 0 0 0 1px rgba(var(--r0-0-0,0,0,0),0.4)"></i>{{dkFollowLabel}}</button>
 </div>
-<div style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 5px; margin-bottom: -10px; border-radius: 8px 8px 0 0; position: relative; z-index: 1; overflow: hidden; background: linear-gradient(180deg, var(--c4B555D,#4B555D), var(--c3A4249,#3A4249)); box-shadow: inset 0 1px rgba(var(--r255-255-255,255,255,255),0.14), inset 0 -1px var(--c20272B,#20272B), 0 4px 10px rgba(var(--r0-0-0,0,0,0),0.35)"><button onClick="{{swipeNo}}" aria-label="скип" class="flb" style="height: 24px; padding: 0 9px; border: 0; color: var(--cE3E8EC,#E3E8EC); font: 600 15px/1 Handjet, monospace; letter-spacing: 1.5px; transform: scale(calc(1 + {{noOp}} * 0.06)); filter: brightness(calc(1 + {{noOp}} * 0.8)); transition: {{deckTr}}">‹ СКИП</button><button onClick="{{dkTitleOpen}}" aria-label="открыть страницу трека" style="flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; opacity: {{artistOp}}; transition: opacity .2s ease; animation: {{stripAnim}}; font: 700 13px 'Golos Text', sans-serif; color: var(--cE3E8EC,#E3E8EC); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dk.title}} <span aria-hidden="true" style="color: var(--c97A2AB,#97A2AB)">›</span></button><button onClick="{{swipeYes}}" aria-label="жара" class="flb" style="height: 24px; padding: 0 9px; border: 0; color: var(--cC6F59A,#C6F59A); font: 600 15px/1 Handjet, monospace; letter-spacing: 1.5px; text-shadow: 0 0 6px rgba(var(--r182-242-122,182,242,122),0.6); transform: scale(calc(1 + {{yesOp}} * 0.06)); filter: brightness(calc(1 + {{yesOp}} * 0.8)); transition: {{deckTr}}">ЖАРА ›</button></div><div style="position: relative; flex: none; margin-bottom: 4px; padding: 6px; border-radius: 0 0 8px 8px; overflow: hidden; background: var(--c262D31,#262D31); box-shadow: 0 8px 18px rgba(var(--r0-0-0,0,0,0),0.45), inset 0 0 0 1px var(--c1A1F22,#1A1F22)">
+<div style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 5px; margin-bottom: -10px; border-radius: 8px 8px 0 0; position: relative; z-index: 1; overflow: hidden; background: linear-gradient(180deg, var(--c4B555D,#4B555D), var(--c3A4249,#3A4249)); box-shadow: inset 0 1px rgba(var(--r255-255-255,255,255,255),0.14), inset 0 -1px var(--c20272B,#20272B), 0 4px 10px rgba(var(--r0-0-0,0,0,0),0.35)"><button onClick="{{swipeNo}}" aria-label="скип" class="flb" style="height: 24px; padding: 0 9px; border: 0; color: var(--cE3E8EC,#E3E8EC); font: 600 15px/1 Handjet, monospace; letter-spacing: 1.5px; transform: scale(calc(1 + {{noOp}} * 0.06)); filter: brightness(calc(1 + {{noOp}} * 0.8)); transition: {{deckTr}}">‹ СКИП</button><button onClick="{{dkTitleOpen}}" aria-label="открыть страницу трека" style="flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; opacity: {{artistOp}}; transition: opacity .2s ease; animation: {{stripAnim}}; font: 700 13px 'Golos Text', sans-serif; color: var(--cE3E8EC,#E3E8EC); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dk.title}} <span aria-hidden="true" style="color: var(--c97A2AB,#97A2AB)">›</span></button><button onClick="{{swipeYes}}" aria-label="мясо" class="flb" style="height: 24px; padding: 0 9px; border: 0; color: var(--cC6F59A,#C6F59A); font: 600 15px/1 Handjet, monospace; letter-spacing: 1.5px; text-shadow: 0 0 6px rgba(var(--r182-242-122,182,242,122),0.6); transform: scale(calc(1 + {{yesOp}} * 0.06)); filter: brightness(calc(1 + {{yesOp}} * 0.8)); transition: {{deckTr}}">МЯСО ›</button></div><div style="position: relative; flex: none; margin-bottom: 4px; padding: 6px; border-radius: 0 0 8px 8px; overflow: hidden; background: var(--c262D31,#262D31); box-shadow: 0 8px 18px rgba(var(--r0-0-0,0,0,0),0.45), inset 0 0 0 1px var(--c1A1F22,#1A1F22)">
 <div aria-hidden="true" style="position: absolute; inset: 6px; border-radius: 6px; background: {{dkNext2.cover}}; transform: translateY(20px) scale(0.88); opacity: 0.35; filter: brightness(0.6)"></div>
 <div aria-hidden="true" style="position: absolute; inset: 6px; border-radius: 6px; background: {{dkNext.cover}}; transform: {{backTx}}; opacity: {{backOp}}; filter: brightness({{backBr}}); transition: {{deckTr}}"></div>
 <div onPointerDown="{{dragDown}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerCancel="{{dragUp}}" style="position: relative; flex: none; width: 100%; aspect-ratio: 1 / 1; box-sizing: content-box; padding-bottom: 76px; border-radius: 6px; overflow: hidden; background: {{dk.cover}}; transform: {{deckTx}}; opacity: {{deckOp}}; transition: {{deckTr}}; animation: {{deckAnim}}; box-shadow: inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.07); touch-action: none; user-select: none">
@@ -312,8 +312,8 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <button onClick="{{dkTap}}" data-cover="1" aria-label="{{dkTapLabel}}" style="position: absolute; inset: 0; border: 0; background: transparent"></button>
 <sc-if value="{{dk.isOff}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(var(--r7-8-13,7,8,13),0.35); backdrop-filter: blur(6px); display: grid; place-items: center; pointer-events: none"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="var(--cE3E8EC,#E3E8EC)"></path></svg></div></sc-if>
 <button onClick="{{swipeNo}}" aria-label="скип" style="position: absolute; left: 0; top: 22%; height: 26%; width: 40px; border: 0; padding: 0 0 0 6px; background: linear-gradient(90deg, rgba(var(--r30-36-40,30,36,40),{{edgeNoBg}}), transparent); color: var(--cE3E8EC,#E3E8EC); opacity: {{edgeNo}}; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span style="font: 600 12px/1 Handjet, monospace; writing-mode: vertical-rl; transform: rotate(180deg)">СКИП</span></button>
-<button onClick="{{swipeYes}}" aria-label="жара" style="position: absolute; right: 0; top: 22%; height: 26%; width: 40px; border: 0; padding: 0 6px 0 0; background: linear-gradient(270deg, rgba(var(--r30-36-40,30,36,40),{{edgeYesBg}}), transparent); color: var(--cB6F27A,#B6F27A); opacity: {{edgeYes}}; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg><span style="font: 600 12px/1 Handjet, monospace; writing-mode: vertical-rl">ЖАРА</span></button>
-<div style="position: absolute; left: 16px; top: 52px; padding: 6px 12px; border: 2px solid var(--cB6F27A,#B6F27A); border-radius: 10px; color: var(--cB6F27A,#B6F27A); text-shadow: 0 0 12px rgba(var(--r182-242-122,182,242,122),0.6); box-shadow: 0 0 16px rgba(var(--r182-242-122,182,242,122),0.25); font: 600 21px/1 Handjet, monospace; transform: rotate(-12deg); opacity: {{yesOp}}; pointer-events: none">ЖАРА</div>
+<button onClick="{{swipeYes}}" aria-label="мясо" style="position: absolute; right: 0; top: 22%; height: 26%; width: 40px; border: 0; padding: 0 6px 0 0; background: linear-gradient(270deg, rgba(var(--r30-36-40,30,36,40),{{edgeYesBg}}), transparent); color: var(--cB6F27A,#B6F27A); opacity: {{edgeYes}}; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg><span style="font: 600 12px/1 Handjet, monospace; writing-mode: vertical-rl">МЯСО</span></button>
+<div style="position: absolute; left: 16px; top: 52px; padding: 6px 12px; border: 2px solid var(--cB6F27A,#B6F27A); border-radius: 10px; color: var(--cB6F27A,#B6F27A); text-shadow: 0 0 12px rgba(var(--r182-242-122,182,242,122),0.6); box-shadow: 0 0 16px rgba(var(--r182-242-122,182,242,122),0.25); font: 600 21px/1 Handjet, monospace; transform: rotate(-12deg); opacity: {{yesOp}}; pointer-events: none">МЯСО</div>
 <div style="position: absolute; right: 16px; top: 52px; padding: 6px 12px; border: 2px solid var(--cAAB4BC,#AAB4BC); border-radius: 10px; color: var(--cAAB4BC,#AAB4BC); font: 600 21px/1 Handjet, monospace; transform: rotate(12deg); opacity: {{noOp}}; pointer-events: none">СКИП</div>
 <span class="fllcd" style="position: absolute; left: 10px; top: 10px; z-index: 2; pointer-events: none">{{dkVer}}</span><sc-if value="{{dk.isTrend}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 10px; top: 40px; padding: 4px 10px; border-radius: 6px; background: rgba(var(--r30-36-40,30,36,40),0.6); backdrop-filter: blur(8px); color: var(--cD8DEE2,#D8DEE2); font: 600 12px 'Golos Text', sans-serif">✦ форс</div></sc-if>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: linear-gradient(180deg, var(--c2E353A,#2E353A), var(--c252C30,#252C30)); box-shadow: inset 0 1px rgba(var(--r255-255-255,255,255,255),0.1), 0 -1px var(--c1A1F22,#1A1F22)"></div><div class="fldkov" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 8px 8px; pointer-events: none; animation: {{ovAnim}}">
@@ -415,7 +415,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 </div>
 </sc-for>
 </div>
-<div style="margin-top: 34px; font: 800 15px/1.2 'Exo 2', sans-serif; letter-spacing: -0.2px">пресеты</div>
+<div style="{{liveHide}}margin-top: 34px; font: 800 15px/1.2 'Exo 2', sans-serif; letter-spacing: -0.2px">пресеты</div>
 <div style="margin: 12px -16px 0; padding: 0 16px; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none">
 <sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
 <button onClick="{{p.get}}" class="flpreset" style="width: 150px; flex: none; padding: 0 12px 12px; border: 0; color: var(--cE3E8EC,#E3E8EC); text-align: left">
@@ -432,7 +432,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 </sc-if>
 <sc-if value="{{showPosts}}" hint-placeholder-val="{{false}}">
 <div class="tabin" style="display: flex; flex-direction: column">
-<div style="padding: 14px 0 2px"><div style="display: flex; gap: 10px; align-items: center; padding: 6px 6px 6px 8px; border-radius: 8px; background: var(--c1E2428,#1E2428); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.6), 0 1px rgba(var(--r255-255-255,255,255,255),0.06)"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: {{meAvBg}}; display: grid; place-items: center; font: 800 13px 'Exo 2', sans-serif; color: var(--cF4F7F9,#F4F7F9)">{{meIni}}</span><label for="draft" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">новый пост</label><input id="draft" class="flbare" value="{{draft}}" onChange="{{onDraft}}" placeholder="{{postHint}}" autocomplete="off" style="flex: 1; min-width: 0; height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); font: 500 16px 'Golos Text', sans-serif"><button class="flk" onClick="{{publish}}" style="height: 44px; flex: none; padding: 0 16px; border: 0; border-radius: 6px; background: {{pubBg}}; color: var(--c1E2428,#1E2428); font: 800 14px 'Golos Text', sans-serif">пост</button></div></div>
+<div style="padding: 14px 0 2px"><div style="display: flex; gap: 10px; align-items: center; padding: 6px 6px 6px 8px; border-radius: 8px; background: var(--c1E2428,#1E2428); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.6), 0 1px rgba(var(--r255-255-255,255,255,255),0.06)"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: {{meAvBg}}; display: grid; place-items: center; font: 800 13px 'Exo 2', sans-serif; color: var(--cF4F7F9,#F4F7F9)">{{meIni}}</span><label for="draft" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">новый пост</label><input id="draft" class="flbare" value="{{draft}}" onChange="{{onDraft}}" placeholder="{{postHint}}" autocomplete="off" style="flex: 1; min-width: 0; height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); font: 500 16px 'Golos Text', sans-serif"><button onClick="{{postPhotoPick}}" aria-label="прикрепить фото" style="{{postPhotoHide}}width: 44px; height: 44px; flex: none; border: 0; border-radius: 6px; background: {{postPhotoBg}}; color: var(--cD0D7DC,#D0D7DC); display: grid; place-items: center; font: 700 18px 'Golos Text', sans-serif">{{postPhotoIcon}}</button><button class="flk" onClick="{{publish}}" style="height: 44px; flex: none; padding: 0 16px; border: 0; border-radius: 6px; background: {{pubBg}}; color: var(--c1E2428,#1E2428); font: 800 14px 'Golos Text', sans-serif">пост</button></div></div>
 <sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
 <div class="cmin flwin" style="margin-top: 12px; overflow: hidden; animation-delay: {{p.delay}}">
 <div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 10px; background: linear-gradient(180deg, var(--c4B555D,#4B555D), var(--c3A4249,#3A4249)); box-shadow: inset 0 1px rgba(var(--r255-255-255,255,255,255),0.14), inset 0 -1px var(--c20272B,#20272B)"><i class="flgrip"></i><i class="flled"></i><button onClick="{{p.open}}" aria-label="{{p.openLabel}}" style="flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); text-align: left"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: {{p.av}}; display: grid; place-items: center; font: 800 11px 'Exo 2', sans-serif; color: var(--cF4F7F9,#F4F7F9)">{{p.ini}}</span><span style="min-width: 0; font: 800 14px 'Exo 2', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.who}}</span></button><span style="flex: none; font: 600 13px/1 Handjet, monospace; color: var(--cB6F27A,#B6F27A); background: var(--c12171A,#12171A); padding: 4px 6px 3px; border-radius: 3px; box-shadow: inset 0 1px 2px rgba(var(--r0-0-0,0,0,0),0.8); text-shadow: 0 0 6px rgba(var(--r182-242-122,182,242,122),0.5)">{{p.ago}}</span></div>
@@ -441,7 +441,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <sc-if value="{{p.hasPhoto}}" hint-placeholder-val="{{false}}"><div style="aspect-ratio: 4 / 3; border-radius: 4px; background: {{p.photo}}; box-shadow: inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.08)"></div></sc-if>
 <sc-if value="{{p.hasTrack}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 4px; background: var(--c262D31,#262D31); box-shadow: inset 0 0 0 1px var(--c30383E,#30383E)"><div style="width: 36px; height: 36px; flex: none; border-radius: 3px; background: {{p.photo}}"></div><div style="flex: 1; min-width: 0"><div style="font: 700 14px 'Golos Text', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.track}}</div><div style="font: 500 12px 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC)">демка прикреплена к посту</div></div><span class="flpad" style="width: 40px; height: 40px; flex: none; border-radius: 5px; background: var(--cB6F27A,#B6F27A); display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="var(--c1E2428,#1E2428)"></path></svg></span></div></sc-if>
 </div>
-<div style="display: flex; gap: 6px; padding: 0 8px 8px"><button class="flb" onClick="{{p.like}}" aria-label="лайк" aria-pressed="{{p.likeOn}}" style="height: 40px; padding: 0 12px; border: 0; color: {{p.likeCol}}; display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace; text-shadow: {{p.likeGlow}}"><svg class="{{p.likePop}}" width="18" height="18" viewBox="0 0 24 24" fill="{{p.likeFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"></path></svg>{{p.likes}}</button><span class="flb" style="height: 40px; padding: 0 12px; color: var(--cD0D7DC,#D0D7DC); display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>{{p.cms}}</span></div>
+<div style="display: flex; gap: 6px; padding: 0 8px 8px"><button class="flb" onClick="{{p.like}}" aria-label="лайк" aria-pressed="{{p.likeOn}}" style="height: 40px; padding: 0 12px; border: 0; color: {{p.likeCol}}; display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace; text-shadow: {{p.likeGlow}}"><svg class="{{p.likePop}}" width="18" height="18" viewBox="0 0 24 24" fill="{{p.likeFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"></path></svg>{{p.likes}}</button><span class="flb" style="{{liveHide}}height: 40px; padding: 0 12px; color: var(--cD0D7DC,#D0D7DC); display: flex; align-items: center; gap: 7px; font: 600 17px/1 Handjet, monospace"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>{{p.cms}}</span></div>
 </div>
 </sc-for>
 </div>
@@ -621,7 +621,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 </sc-for>
 </div>
 </div>
-<button onClick="{{restartOb}}" style="align-self: center; height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--c7E8A94,#7E8A94); font: 600 13px 'Golos Text', sans-serif">↺ пройти регистрацию заново</button>
+<button onClick="{{restartOb}}" style="align-self: center; height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--c7E8A94,#7E8A94); font: 600 13px 'Golos Text', sans-serif">↺ пересмотреть обучение</button>
 </div>
 </div>
 </sc-if>
@@ -690,7 +690,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <button onClick="{{sendC}}" aria-label="отправить коммент" style="width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: {{sendBg}}; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--c1E2428,#1E2428)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
 </div>
 <div style="margin-top: 14px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 6px 12px; border-radius: 8px; background: var(--c2C3338,#2C3338); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.55), 0 1px rgba(var(--r255-255-255,255,255,255),0.06)">
-<sc-if value="{{otCanRate}}" hint-placeholder-val="{{true}}"><button onClick="{{ot.like}}" aria-label="жара" style="justify-self: start; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 8px"><svg class="{{otLikePop}}" width="20" height="20" viewBox="0 0 24 24" fill="{{plLikeFillOt}}" stroke="{{otLikeCol}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span style="font: 600 16px/1 Handjet, monospace; color: {{otLikeCol}}; text-shadow: {{otLikeGlow}}">{{ot.likes}}</span></button></sc-if><sc-if value="{{otIsMine}}" hint-placeholder-val="{{false}}"><span aria-label="лайки" style="justify-self: start; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{plLikeFillOt}}" stroke="{{otLikeCol}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span style="font: 600 16px/1 Handjet, monospace; color: {{otLikeCol}}; text-shadow: {{otLikeGlow}}">{{ot.likes}}</span></span></sc-if>
+<sc-if value="{{otCanRate}}" hint-placeholder-val="{{true}}"><button onClick="{{ot.like}}" aria-label="мясо" style="justify-self: start; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 8px"><svg class="{{otLikePop}}" width="20" height="20" viewBox="0 0 24 24" fill="{{plLikeFillOt}}" stroke="{{otLikeCol}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span style="font: 600 16px/1 Handjet, monospace; color: {{otLikeCol}}; text-shadow: {{otLikeGlow}}">{{ot.likes}}</span></button></sc-if><sc-if value="{{otIsMine}}" hint-placeholder-val="{{false}}"><span aria-label="лайки" style="justify-self: start; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{plLikeFillOt}}" stroke="{{otLikeCol}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span style="font: 600 16px/1 Handjet, monospace; color: {{otLikeCol}}; text-shadow: {{otLikeGlow}}">{{ot.likes}}</span></span></sc-if>
 <button class="flm" onClick="{{ot.play}}" aria-label="слушать демку" style="width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--cF4F7F9,#F4F7F9); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(var(--r0-0-0,0,0,0),0.4)">
 <sc-if value="{{ot.isOff}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="var(--c1E2428,#1E2428)"></path></svg></sc-if>
 <sc-if value="{{ot.isOn}}" hint-placeholder-val="{{false}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="var(--c1E2428,#1E2428)"></path></svg></sc-if>
@@ -855,8 +855,8 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <div style="display: flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 14px; background: rgba(var(--r255-255-255,255,255,255),0.06)"><label for="mut" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">название трека</label><input id="mut" value="{{muTitle}}" onChange="{{onMuTitle}}" placeholder="название трека" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); font: 600 16px 'Golos Text', sans-serif"></div>
 <div style="display: flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 14px; background: rgba(var(--r255-255-255,255,255,255),0.06)"><span style="font: 600 16px 'Golos Text', sans-serif; color: var(--c7E8A94,#7E8A94)">@</span><label for="muw" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">чей трек</label><input id="muw" value="{{muWho}}" onChange="{{onMuWho}}" placeholder="чей трек сводил" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); font: 600 16px 'Golos Text', sans-serif"></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-<div style="padding: 12px; border-radius: 14px; border: 1px dashed rgba(var(--r255-255-255,255,255,255),0.14); display: flex; flex-direction: column; gap: 8px"><span style="font: 600 12px/1 Handjet, monospace; color: var(--c97A2AB,#97A2AB)">ДО</span><span style="font: 600 13px 'Golos Text', sans-serif; color: var(--cD0D7DC,#D0D7DC)">сырой.wav</span></div>
-<div style="padding: 12px; border-radius: 14px; border: 1px solid rgba(var(--r182-242-122,182,242,122),0.35); background: rgba(var(--r182-242-122,182,242,122),0.06); display: flex; flex-direction: column; gap: 8px"><span style="font: 600 12px/1 Handjet, monospace; color: var(--cB6F27A,#B6F27A); text-shadow: 0 0 8px rgba(var(--r182-242-122,182,242,122),0.5)">ПОСЛЕ</span><span style="font: 600 13px 'Golos Text', sans-serif; color: var(--cE3E8EC,#E3E8EC)">сведено.wav</span></div>
+<div role="button" onClick="{{pickRaw}}" style="cursor: pointer; min-width: 0; padding: 12px; border-radius: 14px; border: 1px dashed rgba(var(--r255-255-255,255,255,255),0.14); display: flex; flex-direction: column; gap: 8px"><span style="font: 600 12px/1 Handjet, monospace; color: var(--c97A2AB,#97A2AB)">ДО</span><span style="font: 600 13px 'Golos Text', sans-serif; color: var(--cD0D7DC,#D0D7DC)" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{muRawFile}}</span></div>
+<div role="button" onClick="{{pickMix}}" style="cursor: pointer; min-width: 0; padding: 12px; border-radius: 14px; border: 1px solid rgba(var(--r182-242-122,182,242,122),0.35); background: rgba(var(--r182-242-122,182,242,122),0.06); display: flex; flex-direction: column; gap: 8px"><span style="font: 600 12px/1 Handjet, monospace; color: var(--cB6F27A,#B6F27A); text-shadow: 0 0 8px rgba(var(--r182-242-122,182,242,122),0.5)">ПОСЛЕ</span><span style="font: 600 13px 'Golos Text', sans-serif; color: var(--cE3E8EC,#E3E8EC)" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{muMixFile}}</span></div>
 </div>
 <button class="flk" onClick="{{muSend}}" style="height: 54px; border: 0; border-radius: 6px; background: {{muSendBg}}; color: {{muSendCol}}; font: 800 16px 'Golos Text', sans-serif">выложить в студию</button>
 </div>
@@ -869,7 +869,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <div class="flcsh" style="flex: none"><i class="flgrip"></i><span>новый бит</span><span style="flex: 1"></span><button onClick="{{beatClose}}" aria-label="закрыть" class="flcx">✕</button></div>
 <div class="flscr" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 18px; display: flex; flex-direction: column; gap: 14px">
 <div style="font: 500 13px 'Golos Text', sans-serif; color: var(--c97A2AB,#97A2AB)">уйдёт в витрину битов. в ленту демок не попадёт.</div>
-<div style="display: flex; gap: 8px; align-items: center; height: 48px; flex: none; padding: 0 12px 0 14px; border-radius: 6px; background: var(--c1E2428,#1E2428); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.6), 0 1px rgba(var(--r255-255-255,255,255,255),0.06)"><label for="btn" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">название бита</label><input id="btn" class="flbare" value="{{buTitle}}" onChange="{{onBuTitle}}" placeholder="зимний бит vol.3" autocomplete="off" style="flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); font: 700 16px 'Golos Text', sans-serif"><span style="flex: none; font: 600 13px/1 Handjet, monospace; color: var(--cB6F27A,#B6F27A)">♪ бит_v1.wav</span></div>
+<div style="display: flex; gap: 8px; align-items: center; height: 48px; flex: none; padding: 0 12px 0 14px; border-radius: 6px; background: var(--c1E2428,#1E2428); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.6), 0 1px rgba(var(--r255-255-255,255,255,255),0.06)"><label for="btn" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">название бита</label><input id="btn" class="flbare" value="{{buTitle}}" onChange="{{onBuTitle}}" placeholder="зимний бит vol.3" autocomplete="off" style="flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); font: 700 16px 'Golos Text', sans-serif"><button onClick="{{pickBeatFile}}" style="flex: none; max-width: 48%; min-height: 44px; padding: 0 2px; border: 0; background: transparent; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13px/1 Handjet, monospace; color: var(--cB6F27A,#B6F27A)">{{buFile}}</button></div>
 <div class="flwin" style="flex: none; overflow: hidden">
 <div class="flwinh"><i class="flled"></i>ПАРАМЕТРЫ</div>
 <div class="flbrow"><span class="flblab">темп</span><div class="flbctl"><button class="flb flbsq" onClick="{{buBpmMinus}}" aria-label="медленнее">−</button><span class="flblcd">{{buBpm}} BPM</span><button class="flb flbsq" onClick="{{buBpmPlus}}" aria-label="быстрее">+</button></div></div>
@@ -1132,7 +1132,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <div class="sheetbg" style="position: absolute; inset: 0; z-index: 41; background: {{coachDim}}; transition: background .3s ease">
 <div aria-hidden="true" style="position: absolute; left: 12px; right: 12px; top: 10px; display: flex; gap: 4px; z-index: 2"><sc-for list="{{coachSegs}}" as="g" hint-placeholder-count="11"><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(var(--r255-255-255,255,255,255),0.18); overflow: hidden"><span class="{{g.cls}}" style="display: block; height: 3px; width: {{g.w}}; border-radius: 2px; background: var(--cB6F27A,#B6F27A); box-shadow: 0 0 6px rgba(var(--r182-242-122,182,242,122),0.7)"></span></span></sc-for></div>
 <div style="position: absolute; left: 20px; right: 20px; top: {{coachTop}}; bottom: {{coachBot}}; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
-<sc-if value="{{cSwipe}}" hint-placeholder-val="{{true}}"><div class="cswipe" aria-hidden="true" style="display: flex; gap: 10px; font: 600 19px/1 Handjet, monospace"><span style="padding: 8px 10px; border: 2px solid var(--cAAB4BC,#AAB4BC); border-radius: 10px; color: var(--cAAB4BC,#AAB4BC)">‹ СКИП</span><span style="padding: 8px 10px; border: 2px solid var(--cB6F27A,#B6F27A); border-radius: 10px; color: var(--cB6F27A,#B6F27A); box-shadow: 0 0 16px rgba(var(--r182-242-122,182,242,122),0.25)">ЖАРА ›</span></div></sc-if>
+<sc-if value="{{cSwipe}}" hint-placeholder-val="{{true}}"><div class="cswipe" aria-hidden="true" style="display: flex; gap: 10px; font: 600 19px/1 Handjet, monospace"><span style="padding: 8px 10px; border: 2px solid var(--cAAB4BC,#AAB4BC); border-radius: 10px; color: var(--cAAB4BC,#AAB4BC)">‹ СКИП</span><span style="padding: 8px 10px; border: 2px solid var(--cB6F27A,#B6F27A); border-radius: 10px; color: var(--cB6F27A,#B6F27A); box-shadow: 0 0 16px rgba(var(--r182-242-122,182,242,122),0.25)">МЯСО ›</span></div></sc-if>
 <sc-if value="{{cTap}}" hint-placeholder-val="{{false}}"><div class="ctap" aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--cB6F27A,#B6F27A); background: rgba(var(--r182-242-122,182,242,122),0.12)"></div></sc-if>
 <sc-if value="{{cKnob}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 12px">
 <div class="cup" style="color: var(--cB6F27A,#B6F27A); height: 28px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></div>
@@ -1516,15 +1516,6 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   L.boot = function (a) {
     app = a;
     if (!L.on) return;
-    // в бете студии и постов нет: любой переход туда остаётся в демках
-    if (!a._fhBeta) {
-      a._fhBeta = true;
-      var set0 = a.setState.bind(a);
-      a.setState = function (p) {
-        if (p && (p.mode === 'studio' || p.mode === 'posts')) { p = Object.assign({}, p, { mode: 'tracks' }); setTimeout(function () { toast('студия и посты откроются после беты'); }, 0); }
-        return set0(p);
-      };
-    }
     var q = /[?&]tab=fits/.test(location.search);
     api('boot').then(function (d) {
       L.bot = d.bot || '';
@@ -1534,6 +1525,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       L.libIds = (d.library || []).map(function (c) { return c.id; });
       L.chartData = d.chart || L.chartData; (L.chartData.list || []).forEach(card);
       L.fitsData = d.fits || L.fitsData; L.act = d.activity || []; L.myTasteData = d.taste;
+      setStudio(d.studio); setPosts(d.posts);
       syncInv();
       var st = { ob: null, faceOnly: false, di: 0, mode: 'tracks' };
       if (q) { st.tab = 'chats'; st.sub = 'fits'; }
@@ -1561,7 +1553,11 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   L.deck = function () { return L.feed.map(function (t) { return t.id; }); };
   L.force = function () { var f = {}; L.feed.forEach(function (t) { if (t.isTrend) f[t.id] = 1; }); return f; };
   L.pv = function (id) { var t = D[strip(id)]; return t ? t.previewAt || 0 : 0; };
-  L.src = function (id) { var t = D[strip(id)]; return t && t.audio; };
+  L.src = function (id) {
+    id = strip(id); var t = D[id]; if (t) return t.audio;
+    if (BT[id]) return BT[id].audio;
+    var w = MW[id]; if (w) return app && app.state.abRaw ? w.raw : w.mix;
+  };
   L.lib = function (sl) { var o = {}; L.libIds.forEach(function (id) { o[id] = true; }); return Object.assign(o, sl || {}); };
   L.hasAv = function (nick) { var u = USERS[nick]; return !!(u && u.av); };
   L.fillArt = function (ART) { for (var n in USERS) { var u = USERS[n]; ART[n] = [u.av ? '' : u.ini, u.av ? 'url(' + u.av + ') center/cover' : colorOf(n)]; } };
@@ -1621,7 +1617,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   L.chartEmpty = function () { return !!L.chartData.empty || !(L.chartData.list || []).length; };
   L.chartEmptyText = function () {
     var c = L.chartData;
-    return c.have < c.need ? 'форс откроется, когда на feathaus будет ' + c.need + ' демок. сейчас: ' + c.have + '. залей свою — приблизь' : 'на этой неделе ещё никто не получил жару. свайпай — и чарт оживёт';
+    return c.have < c.need ? 'форс откроется, когда на feathaus будет ' + c.need + ' демок. сейчас: ' + c.have + '. залей свою — приблизь' : 'на этой неделе ещё никто не получил мясо. свайпай — и чарт оживёт';
   };
 
   // фиты
@@ -1664,7 +1660,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     var ev = (L.act || []).map(function (a) {
       var n = (a.who && a.who.nick) || '?', u = USERS[n] || {}; face(a.who);
       var base = { who: n, nick: n, time: ago(a.at).replace(' ', ''), ini: u.av ? '' : n[0].toUpperCase(), av: u.av ? 'url(' + u.av + ') center/cover' : colorOf(n), day: dayIdx(a.at), at: a.at };
-      if (a.kind === 'fire') return Object.assign(base, { kind: 'like', text: 'поставил жару «' + a.demo.title + '»' });
+      if (a.kind === 'fire') return Object.assign(base, { kind: 'like', text: 'поставил мясо «' + a.demo.title + '»' });
       if (a.kind === 'comment') return Object.assign(base, { kind: 'cm', text: 'на ' + mmss(a.sec) + ' в «' + a.demo.title + '»: ' + a.text });
       return Object.assign(base, { kind: 'sg', text: 'отсаундгудизил «' + a.demo.title + '» на ' + fx(a.total) });
     });
@@ -1676,7 +1672,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   }
   L.notifs = function () {
     var ev = events();
-    return ev.length ? ev : [{ who: 'тут пока тихо:', text: 'залей демку — сюда прилетят жара, комменты и оценки', time: '', ini: '✦', av: 'var(--c4A545C,#4A545C)', kind: 'old', day: 0 }];
+    return ev.length ? ev : [{ who: 'тут пока тихо:', text: 'залей демку — сюда прилетят мясо, комменты и оценки', time: '', ini: '✦', av: 'var(--c4A545C,#4A545C)', kind: 'old', day: 0 }];
   };
   L.roll = function () {
     var R = { like: [0, 0, 0, 0, 0, 0, 0], sg: [0, 0, 0, 0, 0, 0, 0], old: [0, 0, 0, 0, 0, 0, 0], fit: [0, 0, 0, 0, 0, 0, 0] };
@@ -1873,6 +1869,9 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   function dropHint() {
     var s = app && app.state || {};
     if (s.upOpen) return 'отпусти — демка, обложка или видео';
+    if (s.beatUp) return 'отпусти — файл бита';
+    if (s.mixUp) return 'отпусти — сначала «до», потом «после»';
+    if (s.tab === 'feed' && s.mode === 'posts') return 'отпусти — фото к посту';
     if (document.querySelector('[aria-label="загрузить свой баннер"]')) return 'отпусти на баннер или на аватарку';
     return 'отпусти — зальём демку';
   }
@@ -1894,6 +1893,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       return takeImage('av', 512, f, function (r) { L.av = { path: r.path, url: r.url }; app.setState({ obAv: 'up', obAvK: (app.state.obAvK || 0) + 1 }); });
     }
     if (!L.me || !L.me.registered) return;
+    if (L.dropStudio(f, s)) return;
     if (/^image\//.test(t)) { if (!s.upOpen) app.setState({ upOpen: true, upKind: 'track' }); return takeImage('cover', 1080, f, function (r) { UP.cover = r; }); }
     if (/^video\//.test(t)) { if (!s.upOpen) app.setState({ upOpen: true, upKind: 'track' }); return takeVid(f); }
     if (!s.upOpen) app.setState({ upOpen: true, upKind: 'track' });
@@ -1924,6 +1924,125 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     });
   };
   L.shareLast = function () { if (L.last) L.share(L.last.id, L.last.title); };
+
+  // ───────── студия: биты и сведение до/после ─────────
+  var ST = { beats: [], mixes: [], mixers: [] }, BT = {}, MW = {};
+  function setStudio(r) {
+    if (!r) return; ST = { beats: r.beats || [], mixes: r.mixes || [], mixers: r.mixers || [] }; BT = {}; MW = {};
+    ST.beats.forEach(function (b) { BT[b.id] = b; face(b.owner); });
+    ST.mixes.forEach(function (w) { MW[w.id] = w; face(w.owner); });
+    ST.mixers.forEach(function (m) { face(m); });
+  }
+  function refreshStudio() { return api('studio').then(function (r) { setStudio(r); rr(); }); }
+  function beatOut(b, KN) {
+    var k = KN ? KN(b.key) : b.key;
+    return { id: b.id, title: b.title, prod: b.prod, tag: b.tag, bpm: b.bpm, key: k + (b.tune && b.tune !== 440 ? ' · ' + b.tune + 'Hz' : ''), term: b.term,
+      taken: b.taken - (b.myTake ? 1 : 0), myTake: b.myTake, dur: b.durSec ? b.dur : '2:00', mine: b.mine, cover: b.cover, audio: b.audio };
+  }
+  L.beats = function (KN) { return ST.beats.map(function (b) { return beatOut(b, KN); }); };
+  L.beatsRaw = function () { return ST.beats.map(function (b) { return beatOut(b, null); }); };
+  L.myBeats = function (KN) { return L.beats(KN).filter(function (b) { return b.mine; }); };
+  L.mixes = function () {
+    return ST.mixes.map(function (w) { return { id: w.id, title: w.title, who: w.who, mixer: w.mixer, cover: w.cover, dur: w.durSec ? w.dur : '2:00', mine: w.mine }; });
+  };
+  L.mixNp = function () { return ST.mixes.map(function (w) { return { id: w.id, title: w.title + ' · до/после', who: w.mixer + ' · сведение', cover: w.cover, dur: w.durSec ? w.dur : '2:00' }; }); };
+  L.mixers = function () {
+    return ST.mixers.filter(function (m) { return !m.me; }).map(function (m) { return { nick: m.nick, done: m.done, days: '', style: m.style || 'сводит треки', ordered: m.ordered }; });
+  };
+  function mixerOf(nick) { return ST.mixers.filter(function (m) { return m.nick === nick; })[0]; }
+  L.isMixer = function (nick) { return !!mixerOf(nick) || !!(PROFS[nick] && PROFS[nick].role === 'mix'); };
+  L.mixLine = function (nick) { var m = mixerOf(nick); return 'сводит' + (m && m.style ? ': ' + m.style : ' треки') + (m && m.done ? ' · ' + m.done + ' ' + (m.done % 10 === 1 && m.done % 100 !== 11 ? 'работа' : m.done % 10 >= 2 && m.done % 10 <= 4 && (m.done % 100 < 12 || m.done % 100 > 14) ? 'работы' : 'работ') : ''); };
+  function tgChat(u) { if (!u) return; var url = 'https://t.me/' + u; try { if (W && W.openTelegramLink) return W.openTelegramLink(url); } catch (e) {} window.open(url, '_blank'); }
+  L.beatTake = function (id) {
+    var b = BT[id]; if (!b || busy['tk' + id]) return; busy['tk' + id] = 1;
+    api('beat_take', { id: id }).then(function (r) {
+      toast(r.tg ? 'открываю чат с ' + b.prod + ' — он уже знает, что ты хочешь бит' : 'бот написал ' + b.prod + ', что ты хочешь бит. он ответит в личке');
+      if (r.tg) setTimeout(function () { tgChat(r.tg); }, 600);
+    }).catch(fail).then(function () { delete busy['tk' + id]; });
+  };
+  L.mixOrder = function (nick) {
+    api('mix_order', { nick: nick }).then(function () { toast('бот отправил ' + nick + ' заявку и твою последнюю демку. дальше — в личке'); }).catch(fail);
+  };
+
+  // слоты аудио для бита и до/после: файл грузится сразу после выбора
+  var SL = {};
+  function takeSlot(k, f) {
+    if (!/^audio\/|\.(mp3|m4a|wav|aac|flac|ogg)$/i.test(typeOf(f) + ' ' + f.name)) return toast('это не аудио — нужен mp3, m4a или wav');
+    if (f.size > 20 * 1048576) return toast('файл больше 20 МБ — сожми в mp3');
+    var s = SL[k] = { name: f.name, pct: 0 };
+    var au = new Audio(), u = URL.createObjectURL(f);
+    au.onloadedmetadata = function () { if (isFinite(au.duration)) { s.dur = Math.round(au.duration); rr(); } URL.revokeObjectURL(u); }; au.src = u;
+    rr();
+    upload('audio', f, typeOf(f), function (p) { s.pct = p; rr(); })
+      .then(function (r) { s.path = r.path; rr(); }, function (e) { s.err = true; rr(); fail(e); });
+  }
+  L.pickSlot = function (k) { pick('audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg', function (f) { takeSlot(k, f); }); };
+  L.slotReset = function (k) { delete SL[k]; };
+  L.slotLabel = function (k, def) {
+    var s = SL[k]; if (!s) return def;
+    if (s.err) return 'не загрузилось — ещё раз';
+    if (!s.path) return 'грузится ' + Math.round((s.pct || 0) * 100) + '%';
+    return s.name + (s.dur ? ' · ' + mmss(s.dur) : '');
+  };
+  function slotReady(k, what) {
+    var s = SL[k];
+    if (!s || s.err) { toast('сначала выбери ' + what); return false; }
+    if (!s.path) { toast(what + ' ещё грузится — секунду'); return false; }
+    return true;
+  }
+  L.beatCreate = function (b, done) {
+    if (busy.beat || !slotReady('beat', 'файл бита')) return; busy.beat = 1;
+    api('beat_create', Object.assign({}, b, { audio_path: SL.beat.path, duration: SL.beat.dur || 0 }))
+      .then(function () { delete SL.beat; return refreshStudio(); })
+      .then(function () { done(); toast('бит в витрине. в ленту демок он не попадёт'); })
+      .catch(fail).then(function () { delete busy.beat; });
+  };
+  L.mixCreate = function (title, who, done) {
+    if (busy.mix || !slotReady('raw', 'файл «до»') || !slotReady('mix', 'файл «после»')) return; busy.mix = 1;
+    api('mix_create', { title: title, who: who, raw_path: SL.raw.path, mix_path: SL.mix.path, duration: SL.mix.dur || SL.raw.dur || 0 })
+      .then(function () { delete SL.raw; delete SL.mix; return refreshStudio(); })
+      .then(function () { done(); toast('работа в студии. в ленту она не попадёт'); })
+      .catch(fail).then(function () { delete busy.mix; });
+  };
+
+  // ───────── посты: текст и фото ─────────
+  var PO = [], PP = null;
+  function setPosts(r) { if (!r) return; PO = r; PO.forEach(function (p) { face(p.who); }); }
+  function refreshPosts() { return api('posts').then(function (r) { setPosts(r); rr(); }); }
+  function agoL(iso) {
+    var m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (m < 1) return 'сейчас'; if (m < 60) return m + ' мин назад'; var h = Math.round(m / 60); if (h < 24) return h + ' ч назад';
+    var d = Math.round(h / 24); return d === 1 ? 'вчера' : d + ' дн назад';
+  }
+  L.posts = function () {
+    return PO.map(function (p) {
+      var w = p.who || { nick: '?', ini: '?' };
+      return { id: p.id, who: w.nick, ini: w.av ? '' : w.ini, av: w.av ? 'url(' + w.av + ') center/cover' : colorOf(w.nick), ago: agoL(p.created), text: p.text,
+        likes: p.likes - (p.myLike ? 1 : 0), myLike: p.myLike, cms: 0, hasPhoto: !!p.photo, photo: p.photo ? 'url(' + p.photo + ') center/cover' : '', mine: p.mine };
+    });
+  };
+  L.postPhoto = function () { return PP && PP.url; };
+  L.postPhotoPick = function () {
+    if (PP) { PP = null; rr(); return; }   // второй тап — убрать фото
+    pickImage('cover', 1280, function (r) { PP = r; });
+  };
+  L.postCreate = function (a, tx) {
+    if (!tx && !PP) return toast('напиши что-нибудь или прикрепи фото');
+    if (busy.post) return; busy.post = 1;
+    api('post_create', { text: tx, photo_path: PP ? PP.path : null })
+      .then(function () { PP = null; a.setState({ draft: '' }); return refreshPosts(); })
+      .catch(fail).then(function () { delete busy.post; });
+  };
+  L.postLike = function (id, on) { api('post_like', { id: id, on: on }).catch(fail); };
+
+  // перетаскивание в студию и посты
+  L.dropStudio = function (f, s) {
+    var t = typeOf(f);
+    if (s.beatUp) { if (!/^audio\//.test(t) && !/\.(mp3|m4a|wav|aac|flac|ogg)$/i.test(f.name)) return toast('сюда — аудио бита'), true; takeSlot('beat', f); return true; }
+    if (s.mixUp) { if (!/^audio\//.test(t) && !/\.(mp3|m4a|wav|aac|flac|ogg)$/i.test(f.name)) return toast('сюда — аудио'), true; takeSlot(SL.raw ? 'mix' : 'raw', f); return true; }
+    if (s.tab === 'feed' && s.mode === 'posts' && !s.upOpen) { if (!/^image\//.test(t)) return toast('к посту — только фото'), true; takeImage('cover', 1280, f, function (r) { PP = r; }); return true; }
+    return false;
+  };
 })();
 
 /* feathaus · привычки телефона:
@@ -2106,7 +2225,7 @@ class Component extends DCLogic {
       this._auFor = want;
       try { au.currentTime = exp; } catch (e) {}
     }
-    au.volume = this.state.abRaw && /^w/.test(want) ? 0.4 : 1;
+    au.volume = !FHL.on && this.state.abRaw && /^w/.test(want) ? 0.4 : 1;
     if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => { this._auFor = null; }); }
   }  renderVals() {
     const s = this.state, set = (o) => this.setState(o);
@@ -2155,7 +2274,7 @@ class Component extends DCLogic {
       { id: 'k5', title: 'розовый дым', prod: 'gl1tch', tag: 'плаггнб', bpm: 150, key: 'E', term: 'покупка', taken: 21, dur: '2:20', cover: grain + 'linear-gradient(135deg,#FFB3D9,#8C2C6E 55%,#1B0A16)' }
     ];
     const KN = (k) => String(k).replace(/^([A-G]#?)m(?= |$)/, '$1 min').replace(/^([A-G]#?)(?= ·|$)/, '$1 maj');
-    const BEATS = (s.myBeats || []).concat(BEATS0.map((b) => ({ ...b, key: KN(b.key) })));
+    const BEATS = FHL.on ? FHL.beats(KN) : (s.myBeats || []).concat(BEATS0.map((b) => ({ ...b, key: KN(b.key) })));
     const GPOOL = (() => { const c = {}; const add = (g) => { g = String(g || '').trim().toLowerCase(); if (!g || g === 'демо' || g === 'новое') return; c[g] = (c[g] || 0) + 1; }; (FHL.on ? FHL.GEN : []).forEach(add); T.concat(X).forEach((x) => add(x.tag)); BEATS.forEach((b) => add(b.tag)); (s.myTracks || []).forEach((t) => add(t.g)); return Object.keys(c).sort((a, b) => c[b] - c[a]); })();
     const gSug = (cur, pick) => { const q = String(cur || '').trim().toLowerCase(); return GPOOL.filter((g) => !q || (g.indexOf(q) === 0 && g !== q)).slice(0, 6).map((g) => ({ name: g, pick: () => pick(g) })); };
     const mk = (t) => {
@@ -2197,7 +2316,7 @@ class Component extends DCLogic {
     const AVC = { lilvesna: '#C4387F', kosmo: '#1F4FBF', yung_lena: '#C4400A', sasha: '#5B2CFF', nik_808: '#6E8FB0', gl1tch: '#A86A00', mrak: 'var(--c44414C,#44414C)', dew: '#2C79C9', 'твой_ник': 'var(--c4A545C,#4A545C)' }; FHL.on && FHL.fillAvc(AVC);
     const cmFor = (t) => {
       const cp = t.cm.split(': ');
-      return (FHL.on ? FHL.cms(t.id) : [{ at: '0:12', who: 'nik_808', text: 'интро сразу цепляет' }, { at: '0:41', who: cp[0], text: cp[1] }, { at: '1:02', who: 'sasha', text: 'этот момент на повтор' }, { at: '1:04', who: 'lilvesna', text: 'вот тут жара' }, { at: '1:06', who: 'yung_lena', text: 'дроп на повтор' }])
+      return (FHL.on ? FHL.cms(t.id) : [{ at: '0:12', who: 'nik_808', text: 'интро сразу цепляет' }, { at: '0:41', who: cp[0], text: cp[1] }, { at: '1:02', who: 'sasha', text: 'этот момент на повтор' }, { at: '1:04', who: 'lilvesna', text: 'вот тут мясо' }, { at: '1:06', who: 'yung_lena', text: 'дроп на повтор' }])
         .concat((s.tcm || {})[t.id] || []).map((c) => ({ ...c, sec: secs(c.at), ini: FHL.on && FHL.hasAv(c.who) ? '' : c.who === 'твой_ник' ? 'Я' : (c.who[0] || '?').toUpperCase(), bg: AVC[c.who] || 'var(--c4A545C,#4A545C)' }));
     };
     const dDur = secs(dk0.dur), dOn = s.now === dk0.id;
@@ -2210,7 +2329,7 @@ class Component extends DCLogic {
     const ot = tracks.concat(xtracks).find((x) => x.id === s.ot) || (FHL.on ? mk(FHL.blank) : tracks[0]);
     if (FHL.on) FHL.need(s, dk0);
     const cmParts = ot.cm.split(': ');
-    const otComments = (FHL.on ? FHL.cms(ot.id) : [{ at: '0:12', who: 'nik_808', text: 'интро сразу цепляет' }, { at: '0:41', who: cmParts[0], text: cmParts[1] }, { at: '1:30', who: 'sasha', text: 'этот момент на повтор' }, { at: '1:32', who: 'lilvesna', text: 'вот тут жара' }, { at: '1:35', who: 'yung_lena', text: 'дроп на повтор' }])
+    const otComments = (FHL.on ? FHL.cms(ot.id) : [{ at: '0:12', who: 'nik_808', text: 'интро сразу цепляет' }, { at: '0:41', who: cmParts[0], text: cmParts[1] }, { at: '1:30', who: 'sasha', text: 'этот момент на повтор' }, { at: '1:32', who: 'lilvesna', text: 'вот тут мясо' }, { at: '1:35', who: 'yung_lena', text: 'дроп на повтор' }])
       .concat((s.tcm || {})[ot.id] || []);
     const otMore = tracks.filter((x) => x.id !== ot.id).slice(0, 2);
     const P = [
@@ -2218,11 +2337,11 @@ class Component extends DCLogic {
       { id: 'p2', who: 'lilvesna', ini: 'V', av: '#C4387F', ago: '1 ч назад', text: 'записали куплет в три ночи, завтра сведение. соседи нас ненавидят.', likes: 71, cms: 13, hasPhoto: true, photo: grain + 'linear-gradient(160deg,#1C1B2E,#8C7BFF 60%,var(--cB6F27A,#B6F27A))' },
       { id: 'p3', who: 'yung_lena', ini: 'L', av: '#C4400A', ago: 'вчера', text: 'свела демку для nik_808. сравните, как было и как стало.', likes: 19, cms: 6, hasTrack: true, track: 'первый куплет (сведение)', photo: grain + 'linear-gradient(135deg,#6E8FB0,var(--c1E2428,#1E2428))' }
     ];
-    const posts = s.myPosts.concat(P).map((p, k) => {
-      const lk = !!s.plikes[p.id];
+    const posts = (FHL.on ? FHL.posts() : s.myPosts.concat(P)).map((p, k) => {
+      const lk = s.plikes[p.id] !== undefined ? !!s.plikes[p.id] : !!p.myLike;
       return { ...p, hasPhoto: !!p.hasPhoto, hasTrack: !!p.hasTrack, likes: p.likes + (lk ? 1 : 0),
-        like: () => set({ plikes: { ...s.plikes, [p.id]: !lk }, plPop: { ...(s.plPop || {}), [p.id]: ((s.plPop || {})[p.id] || 0) + 1 } }), likeBg: lk ? '#1E2A35' : 'var(--c323A40,#323A40)', likeCol: lk ? OR : INK, likeFill: lk ? 'currentColor' : 'none', likeOn: lk ? 'true' : 'false', likeGlow: lk ? GG(p.likes + 1, 60) : 'none', likePop: (s.plPop || {})[p.id] ? ((s.plPop[p.id] % 2) ? 'pop' : 'pop2') : '',
-        delay: (k * 0.05).toFixed(2) + 's', openLabel: 'профиль ' + p.who, open: () => { if (/^m/.test(p.id)) set({ tab: 'me' }); else if (AVC[p.who]) set({ artist: p.who, aUnder: false }); } };
+        like: () => set({ _pl: FHL.on && FHL.postLike(p.id, !lk), plikes: { ...s.plikes, [p.id]: !lk }, plPop: { ...(s.plPop || {}), [p.id]: ((s.plPop || {})[p.id] || 0) + 1 } }), likeBg: lk ? '#1E2A35' : 'var(--c323A40,#323A40)', likeCol: lk ? OR : INK, likeFill: lk ? 'currentColor' : 'none', likeOn: lk ? 'true' : 'false', likeGlow: lk ? GG(p.likes + 1, 60) : 'none', likePop: (s.plPop || {})[p.id] ? ((s.plPop[p.id] % 2) ? 'pop' : 'pop2') : '',
+        delay: (k * 0.05).toFixed(2) + 's', openLabel: 'профиль ' + p.who, open: () => { if (/^m/.test(p.id) || p.mine) set({ tab: 'me' }); else if (AVC[p.who]) set({ artist: p.who, aUnder: false }); } };
     });
     const CH = FHL.on ? FHL.chart() : [
       ['бит №14 (v2)', 'kosmo', 'radial-gradient(circle at 30% 30%,#B3122E,#2A0008 60%,#000)', '▲ 2'],
@@ -2243,7 +2362,7 @@ class Component extends DCLogic {
         plays: String((T.concat(X).find((x) => x.id === r.id) || {}).plays || 0), pCol: GC((T.concat(X).find((x) => x.id === r.id) || {}).plays || 0, 2000), pGlow: GG((T.concat(X).find((x) => x.id === r.id) || {}).plays || 0, 2000) };
     });
     if (s.now) this._last = s.now;
-    const np = T.concat(X).concat(FHL.on ? MYD : []).concat(BEATS.map((b) => ({ ...b, who: b.prod + ' · бит' }))).concat([{ id: 'w1', title: 'пустые кроссы · до/после', who: 'dew · сведение', cover: grain + 'linear-gradient(135deg,var(--c9AA3AD,#9AA3AD),var(--c434C53,#434C53) 60%,var(--c1E2428,#1E2428))', dur: '2:10' }, { id: 'w2', title: 'первая демка · до/после', who: 'sasha · сведение', cover: grain + 'linear-gradient(135deg,#FFB3D9,#8C2C6E 55%,#1B0A16)', dur: '1:48' }]).find((t) => t.id === (s.now || this._last));
+    const np = T.concat(X).concat(FHL.on ? MYD : []).concat(BEATS.map((b) => ({ ...b, who: b.prod + ' · бит' }))).concat(FHL.on ? FHL.mixNp() : [{ id: 'w1', title: 'пустые кроссы · до/после', who: 'dew · сведение', cover: grain + 'linear-gradient(135deg,var(--c9AA3AD,#9AA3AD),var(--c434C53,#434C53) 60%,var(--c1E2428,#1E2428))', dur: '2:10' }, { id: 'w2', title: 'первая демка · до/после', who: 'sasha · сведение', cover: grain + 'linear-gradient(135deg,#FFB3D9,#8C2C6E 55%,#1B0A16)', dur: '1:48' }]).find((t) => t.id === (s.now || this._last));
     const CHATS = [
       { id: 'c1', nick: 'kosmo', ini: 'K', av: '#1F4FBF', time: '23:41', last: 'кинул тебе стемы, глянь', unread: 2, m1: 'го фит на бит №14?', m2: 'давай, пиши куплет до пятницы' },
       { id: 'c2', nick: 'lilvesna', ini: 'V', av: '#C4387F', time: '22:10', last: 'хук готов, послушай', unread: 1, m1: 'привет, слышала твою демку в форсе', m2: 'спасибо, го вместе в челлендж' },
@@ -2300,12 +2419,12 @@ class Component extends DCLogic {
       showTracks: s.mode === 'tracks' && !deckEnd, deckEndOn: s.mode === 'tracks' && deckEnd, endLiked: libList.length, endSkips: s.skips || 0, endLikedCol: GC(libList.length, 9), endLikedGlow: GG(libList.length, 9), endRestart: () => FHL.on ? FHL.refreshFeed() : set({ di: 0, now: 'a', tick: 41, skips: 0 }), endChart: () => set({ tab: 'chart' }), endUpload: () => set({ upOpen: true, upKind: 'track' }), showPosts: s.mode === 'posts',
       modeTracks: () => set({ mode: 'tracks' }), modePosts: () => set({ mode: 'posts' }), modeStudio: () => set({ mode: 'studio' }),
       ...(() => {
-        const MW = [
+        const MW = FHL.on ? FHL.mixes() : [
           { id: 'w1', title: 'пустые кроссы', who: 'nik_808', mixer: 'dew', cover: grain + 'linear-gradient(135deg,var(--c9AA3AD,#9AA3AD),var(--c434C53,#434C53) 60%,var(--c1E2428,#1E2428))', dur: '2:10' },
           { id: 'w2', title: 'первая демка', who: 'yung_lena', mixer: 'sasha', cover: grain + 'linear-gradient(135deg,#FFB3D9,#8C2C6E 55%,#1B0A16)', dur: '1:48' }
         ];
         const ab = s.ab || {};
-        const MX = [
+        const MX = FHL.on ? FHL.mixers() : [
           { nick: 'dew', done: 48, days: '≈3 дня', style: 'вокал вперёд, жирный низ. плаггнб, эмо' },
           { nick: 'sasha', done: 17, days: '≈5 дней', style: 'лоуфай, плёнка, тёплый шум' }
         ];
@@ -2315,21 +2434,21 @@ class Component extends DCLogic {
           { id: 'p3', daw: 'FL', name: 'рейдж 808 дист', by: 'dew' }
         ];
         return {
-          mixUpOpen: !!s.mixUp, muCl: cl('mu'), mixClose: () => shut('mu', { mixUp: false }), muTitle: s.muTitle || '', muWho: s.muWho || '', onMuTitle: (e) => set({ muTitle: e.target.value }), onMuWho: (e) => set({ muWho: e.target.value }),
+          mixUpOpen: !!s.mixUp, muCl: cl('mu'), mixClose: () => { if (FHL.on) { FHL.slotReset('raw'); FHL.slotReset('mix'); } shut('mu', { mixUp: false }); }, pickRaw: () => FHL.on ? FHL.pickSlot('raw') : null, pickMix: () => FHL.on ? FHL.pickSlot('mix') : null, muRawFile: FHL.on ? FHL.slotLabel('raw', 'выбрать файл') : 'сырой.wav', muMixFile: FHL.on ? FHL.slotLabel('mix', 'выбрать файл') : 'сведено.wav', muTitle: s.muTitle || '', muWho: s.muWho || '', onMuTitle: (e) => set({ muTitle: e.target.value }), onMuWho: (e) => set({ muWho: e.target.value }),
           muOk: !!((s.muTitle || '').trim() && (s.muWho || '').trim()), muSendBg: (s.muTitle || '').trim() && (s.muWho || '').trim() ? 'var(--cF4F7F9,#F4F7F9)' : 'rgba(var(--r255-255-255,255,255,255),0.08)', muSendCol: (s.muTitle || '').trim() && (s.muWho || '').trim() ? 'var(--c1E2428,#1E2428)' : 'var(--c7E8A94,#7E8A94)',
-          muSend: () => { const ti = (s.muTitle || '').trim(), wh = (s.muWho || '').trim().replace(/^@/, ''); if (!ti || !wh) return toast('нужны название и чей трек'); const n = (s.myMixes || []).length; shut('mu', { mixUp: false, myMixes: [{ id: 'wm' + n, title: ti, who: wh, mixer: (s.obNick || '').trim() || 'ты', cover: grain + 'linear-gradient(135deg,var(--cFFCF99,#FFCF99),#C4400A 55%,#1E140E)', dur: '2:00' }].concat(s.myMixes || []), tab: 'feed', mode: 'studio', stSeg: 'mix', artist: null }); toast('работа в студии. в ленту она не попадёт'); },
-          mixWorks: (s.myMixes || []).concat(MW).map((w, k) => { const on = s.now === w.id, raw = ab[w.id] === 'raw', d = secs(w.dur), pr = on ? ((s.tick || 0) % d) / d : 0;
+          muSend: () => { const ti = (s.muTitle || '').trim(), wh = (s.muWho || '').trim().replace(/^@/, ''); if (!ti || !wh) return toast('нужны название и чей трек'); if (FHL.on) return FHL.mixCreate(ti, wh, () => shut('mu', { mixUp: false, tab: 'feed', mode: 'studio', stSeg: 'mix', artist: null })); const n = (s.myMixes || []).length; shut('mu', { mixUp: false, myMixes: [{ id: 'wm' + n, title: ti, who: wh, mixer: (s.obNick || '').trim() || 'ты', cover: grain + 'linear-gradient(135deg,var(--cFFCF99,#FFCF99),#C4400A 55%,#1E140E)', dur: '2:00' }].concat(s.myMixes || []), tab: 'feed', mode: 'studio', stSeg: 'mix', artist: null }); toast('работа в студии. в ленту она не попадёт'); },
+          mixWorks: (FHL.on ? [] : (s.myMixes || [])).concat(MW).map((w, k) => { const on = s.now === w.id, raw = ab[w.id] === 'raw', d = secs(w.dur), pr = on ? ((s.tick || 0) % d) / d : 0;
             const setV = (v) => set({ ab: { ...ab, [w.id]: v }, ...(on ? { abRaw: v === 'raw' } : {}) });
             return { ...w, delay: (k * 0.06).toFixed(2) + 's', on, off: !on, playLabel: on ? 'пауза' : 'слушать',
               play: () => set(on ? { now: null } : { now: w.id, tick: 0, abRaw: raw }), openMix: () => set({ artist: w.mixer, aUnder: false }),
               bars: H.slice(0, 32).map((h, i) => { const lit = on && (i + 0.5) / 32 <= pr; return { h: raw ? Math.max(4, Math.round(h * 0.55)) : h, bg: lit ? (raw ? 'var(--cAAB4BC,#AAB4BC)' : OR) : raw ? 'var(--c2A2D33,#2A2D33)' : 'var(--c4B555D,#4B555D)' }; }),
               rawOn: raw ? 'true' : 'false', mixOn: raw ? 'false' : 'true', toRaw: () => setV('raw'), toMix: () => setV('mix'),
               rawBg: raw ? 'var(--cE3E8EC,#E3E8EC)' : 'transparent', rawCol: raw ? 'var(--c1E2428,#1E2428)' : MU, mixBg: raw ? 'transparent' : 'var(--cB6F27A,#B6F27A)', mixCol: raw ? MU : 'var(--c1E2428,#1E2428)', mixGlow: raw ? 'none' : '0 0 14px rgba(var(--r182-242-122,182,242,122),0.35)' }; }),
-          mixers: MX.map((m) => { const ord = !!(s.mixOrd || {})[m.nick];
+          mixers: MX.map((m) => { const ord = !!(s.mixOrd || {})[m.nick] || !!m.ordered;
             return { ...m, ini: m.nick[0].toUpperCase(), bg: AVC[m.nick] || 'var(--c4A545C,#4A545C)', open: () => set({ artist: m.nick, aUnder: false }), openLabel: 'профиль ' + m.nick, doneCol: GC(m.done, 60), doneGlow: GG(m.done, 60),
               orderLabel: ord ? 'отправлено ✓' : 'сведи мне', orderBg: ord ? 'rgba(var(--r255-255-255,255,255,255),0.08)' : 'var(--cF4F7F9,#F4F7F9)', orderCol: ord ? 'var(--cD0D7DC,#D0D7DC)' : 'var(--c1E2428,#1E2428)',
-              order: () => { if (ord) return; set({ mixOrd: { ...(s.mixOrd || {}), [m.nick]: true } }); toast('бот перешлёт твою последнюю демку ' + m.nick + ' в Telegram. дальше — в личке'); } }; }),
-          presets: PR.map((p) => { const got = !!(s.preGot || {})[p.id];
+              order: () => { if (ord) return; set({ mixOrd: { ...(s.mixOrd || {}), [m.nick]: true } }); if (FHL.on) return FHL.mixOrder(m.nick); toast('бот перешлёт твою последнюю демку ' + m.nick + ' в Telegram. дальше — в личке'); } }; }),
+          presets: (FHL.on ? [] : PR).map((p) => { const got = !!(s.preGot || {})[p.id];
             return { ...p, by: 'от ' + p.by, label: got ? 'в чате ✓' : 'забрать', col: got ? 'var(--cAAB4BC,#AAB4BC)' : OR, get: () => { set({ preGot: { ...(s.preGot || {}), [p.id]: true } }); toast('бот прислал «' + p.name + '» в чат'); } }; })
         };
       })(),
@@ -2345,14 +2464,14 @@ class Component extends DCLogic {
           stBeatsBg: seg === 'beats' ? 'var(--cE3E8EC,#E3E8EC)' : 'transparent', stBeatsCol: seg === 'beats' ? 'var(--c1E2428,#1E2428)' : MU, stMixBg: seg === 'mix' ? 'var(--cE3E8EC,#E3E8EC)' : 'transparent', stMixCol: seg === 'mix' ? 'var(--c1E2428,#1E2428)' : MU,
           buGenre: s.buGenre || '', onBuGenre: (e) => set({ buGenre: e.target.value }), buGenreSug: gSug(s.buGenre, (g) => set({ buGenre: g })),
           beatTags: (() => { const all = ['все'].concat(GPOOL), lim = 8, more = !!s.tagMore, vis = more || all.length <= lim + 1 ? all : all.slice(0, lim).concat(all.indexOf(tag) >= lim ? [tag] : []); const out = vis.map((g) => ({ name: g, on: g === tag ? 'true' : 'false', bg: g === tag ? 'rgba(var(--r182-242-122,182,242,122),0.16)' : 'rgba(var(--r255-255-255,255,255,255),0.05)', col: g === tag ? OR : 'var(--cD0D7DC,#D0D7DC)', pick: () => set({ beatTag: g }) })); if (all.length > lim + 1) out.push({ name: more ? 'свернуть' : 'ещё +' + (all.length - vis.length), on: 'false', bg: 'transparent', col: 'var(--c97A2AB,#97A2AB)', pick: () => set({ tagMore: !more }) }); return out; })(),
-          beats: list.map((b, k) => { const on = s.now === b.id, d = secs(b.dur), tk = !!(s.beatTaken || {})[b.id], mine = !!b.mine, n = b.taken + (tk ? 1 : 0);
+          beats: list.map((b, k) => { const on = s.now === b.id, d = secs(b.dur), tk = !!(s.beatTaken || {})[b.id] || !!b.myTake, mine = !!b.mine, n = b.taken + (tk ? 1 : 0);
             return { ...b, delay: (k * 0.05).toFixed(2) + 's', on, off: !on, playLabel: on ? 'пауза' : 'слушать бит', prog: on ? (((s.tick || 0) % d) / d * 100).toFixed(1) + '%' : '0%',
               play: () => set(on ? { now: null } : this._last === b.id ? { now: b.id } : { now: b.id, tick: 0 }), openProd: () => { if (!mine) set({ artist: b.prod, aUnder: false }); },
               taken: n, takenCol: GC(n, 60), takenGlow: GG(n, 60), termCol: TC[b.term] || MU,
               takeLabel: mine ? 'твой' : tk ? 'в телеге ✓' : 'взять', takeBg: mine || tk ? 'rgba(var(--r255-255-255,255,255,255),0.08)' : 'var(--cF4F7F9,#F4F7F9)', takeCol: mine || tk ? 'var(--cD0D7DC,#D0D7DC)' : 'var(--c1E2428,#1E2428)',
-              take: () => { if (mine) return toast('это твой бит. ждём, кто заберёт'); set({ beatTaken: { ...(s.beatTaken || {}), [b.id]: true } }); toast('открываем Telegram: чат с ' + b.prod + ', первым сообщением — ссылка на «' + b.title + '»'); } }; }),
+              take: () => { if (mine) return toast('это твой бит. ждём, кто заберёт'); if (FHL.on) { if (!tk) set({ beatTaken: { ...(s.beatTaken || {}), [b.id]: true } }); return FHL.beatTake(b.id); } set({ beatTaken: { ...(s.beatTaken || {}), [b.id]: true } }); toast('открываем Telegram: чат с ' + b.prod + ', первым сообщением — ссылка на «' + b.title + '»'); } }; }),
           beatsEmpty: !list.length,
-          beatNew: () => set({ beatUp: true, buTitle: '', buBpm: 140, buKey: 'Am', buTerm: 'бесплатно' }), beatUpOpen: !!s.beatUp, buCl: cl('bu'), beatClose: () => shut('bu', { beatUp: false }),
+          beatNew: () => set({ beatUp: true, buTitle: '', buBpm: 140, buKey: 'Am', buTerm: 'бесплатно' }), beatUpOpen: !!s.beatUp, buCl: cl('bu'), beatClose: () => { if (FHL.on) FHL.slotReset('beat'); shut('bu', { beatUp: false }); }, pickBeatFile: () => FHL.on ? FHL.pickSlot('beat') : null, buFile: FHL.on ? FHL.slotLabel('beat', '♪ выбрать файл') : '♪ бит_v1.wav',
           buTitle: s.buTitle || '', onBuTitle: (e) => set({ buTitle: e.target.value }), buBpm: bpm, buTune: tune, buTuneMinus: () => set({ buTune: Math.max(415, tune - 1) }), buTunePlus: () => set({ buTune: Math.min(466, tune + 1) }), buTuneReset: () => set({ buTune: 440 }), buTuneCol: tune === 440 ? 'var(--cB6F27A,#B6F27A)' : 'var(--cFFB766,#FFB766)', buTuneGlow: tune === 440 ? '0 0 8px rgba(var(--r182-242-122,182,242,122),0.5)' : '0 0 8px rgba(255,183,102,0.55)', buTuneSub: tune === 440 ? 'стандарт. крути, только если бит в другом строе' : (cents > 0 ? '+' : '−') + Math.abs(cents) + ' ' + ((n) => (n % 10 === 1 && n % 100 !== 11) ? 'цент' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'цента' : 'центов')(Math.abs(cents)) + ' от 440 · тап по табло — вернуть 440', buTuneAria: tune === 440 ? 'строй 440 герц' : 'строй ' + tune + ' герц, нажми чтобы вернуть 440',
           buBpmMinus: () => set({ buBpm: Math.max(60, bpm - 2) }), buBpmPlus: () => set({ buBpm: Math.min(200, bpm + 2) }),
           buRoots: (() => { const mi = /m$/.test(bkey), rt = bkey.replace(/m$/, ''); return ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'].map((n) => ({ name: n, on: n === rt ? 'true' : 'false', bg: n === rt ? 'rgba(var(--r182-242-122,182,242,122),0.16)' : 'rgba(var(--r255-255-255,255,255,255),0.05)', col: n === rt ? OR : 'var(--cD0D7DC,#D0D7DC)', pick: () => set({ buKey: n + (mi ? 'm' : '') }) })); })(),
@@ -2361,7 +2480,7 @@ class Component extends DCLogic {
           buKeys: KEYS.map((k) => ({ name: k, on: k === bkey ? 'true' : 'false', bg: k === bkey ? 'rgba(var(--r182-242-122,182,242,122),0.16)' : 'rgba(var(--r255-255-255,255,255,255),0.05)', col: k === bkey ? OR : 'var(--cD0D7DC,#D0D7DC)', pick: () => set({ buKey: k }) })),
           buTerms: TERMS.map((k) => ({ name: k, on: k === bterm ? 'true' : 'false', bg: k === bterm ? TC[k] : 'rgba(var(--r255-255-255,255,255,255),0.05)', col: k === bterm ? 'var(--c1E2428,#1E2428)' : 'var(--cD0D7DC,#D0D7DC)', pick: () => set({ buTerm: k }) })),
           buSendBg: bt ? 'var(--cB6F27A,#B6F27A)' : 'var(--c4A545C,#4A545C)', buSendCol: bt ? 'var(--c1E2428,#1E2428)' : 'var(--c97A2AB,#97A2AB)',
-          buSend: () => { if (!bt) return toast('сначала назови бит'); const COVS = ['linear-gradient(135deg,var(--cB6F27A,#B6F27A),#2C79C9 55%,var(--c1E2428,#1E2428))', 'linear-gradient(135deg,#CDBEFF,#5B2CFF 55%,var(--c1E2428,#1E2428))', 'linear-gradient(135deg,var(--cFFCF99,#FFCF99),#C4400A 55%,var(--c1E2428,#1E2428))'];
+          buSend: () => { if (!bt) return toast('сначала назови бит'); if (FHL.on) return FHL.beatCreate({ title: bt, bpm, key: bkey, tune, term: bterm, genre: s.buGenre || '' }, () => shut('bu', { beatUp: false, tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все' })); const COVS = ['linear-gradient(135deg,var(--cB6F27A,#B6F27A),#2C79C9 55%,var(--c1E2428,#1E2428))', 'linear-gradient(135deg,#CDBEFF,#5B2CFF 55%,var(--c1E2428,#1E2428))', 'linear-gradient(135deg,var(--cFFCF99,#FFCF99),#C4400A 55%,var(--c1E2428,#1E2428))'];
             const nb = { id: 'm' + Date.now(), title: bt, prod: me, tag: (s.buGenre || '').trim().toLowerCase() || 'новое', bpm, key: KN(bkey) + (tune === 440 ? '' : ' · ' + tune + 'Hz'), term: bterm, taken: 0, dur: '2:00', mine: true, cover: grain + COVS[(s.myBeats || []).length % 3] };
             shut('bu', { beatUp: false, myBeats: [nb].concat(s.myBeats || []), tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все' }); toast('бит в витрине. в ленту демок он не попадёт'); }
         };
@@ -2474,8 +2593,8 @@ class Component extends DCLogic {
           aPlays: pad(own.reduce((p, x) => p + x.plays, 0)), aPlaysCol: GC(own.reduce((p, x) => p + x.plays, 0), 5000), aPlaysGlow: GG(own.reduce((p, x) => p + x.plays, 0), 5000), aOld: pad(oldN), aOldCol: OLDC(oldN), aMO: MTR(GK(oldN, 60)), aMP: MTR(GK(own.reduce((p, x) => p + x.plays, 0), 5000)), aMS: MTR(avg === null ? 0 : avg / 10), aOldGlow: OLDG(oldN), aSg: avg === null ? '—' : fx(avg), aSgCol: sgC(avg),
           aTracks: (() => { const top = own.length > 1 ? own.slice().sort((a, b) => b.plays - a.plays)[0].id : null; return own.map((x) => { const v = sgOf(x.id); return { ...x, sg: v === null ? '—' : fx(v), sgCol: sgC(v), plays: String(x.plays), pCol: GC(x.plays, 2000), pGlow: GG(x.plays, 2000), openP: openP(x.id), pinOn: FHL.on ? !!x.pinOn : x.id === top }; }).sort((a, b) => (b.pinOn ? 1 : 0) - (a.pinOn ? 1 : 0)); })(),
           aNoTracks: !own.length, aHasTracks: !!own.length, aEmpty: aNick + ' пока ничего не залил. слушает и олдит.',
-          aMixOn: aNick === 'dew' || aNick === 'sasha', aMixLine: aNick === 'dew' ? 'сводит: вокал вперёд, жирный низ · ≈3 дня' : 'сводит: лоуфай, плёнка · ≈5 дней', aMixGo: () => set({ artist: null, aUnder: false, tab: 'feed', mode: 'studio', stSeg: 'mix' }),
-          aBeats: (FHL.on ? [] : BEATS0).map((b) => ({ ...b, key: KN(b.key) })).filter((b) => b.prod === aNick).map((b) => ({ ...b, open: () => set({ artist: null, aUnder: false, tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все', now: b.id, tick: 0 }) })), aHasBeats: (FHL.on ? [] : BEATS0).some((b) => b.prod === aNick),
+          aMixOn: FHL.on ? FHL.isMixer(aNick) : aNick === 'dew' || aNick === 'sasha', aMixLine: FHL.on ? FHL.mixLine(aNick) : aNick === 'dew' ? 'сводит: вокал вперёд, жирный низ · ≈3 дня' : 'сводит: лоуфай, плёнка · ≈5 дней', aMixGo: () => set({ artist: null, aUnder: false, tab: 'feed', mode: 'studio', stSeg: 'mix' }),
+          aBeats: (FHL.on ? FHL.beatsRaw() : BEATS0).map((b) => ({ ...b, key: KN(b.key) })).filter((b) => b.prod === aNick).map((b) => ({ ...b, open: () => set({ artist: null, aUnder: false, tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все', now: b.id, tick: 0 }) })), aHasBeats: (FHL.on ? FHL.beatsRaw() : BEATS0).some((b) => b.prod === aNick),
           aProd: prodFor.map((x) => ({ title: x.title, cover: x.cover, for: x.who.split(' × ')[0], openP: openP(x.id) })), aHasProd: !!prodFor.length,
           aTop: (FHL.on ? [] : F).filter((q) => q[0] !== aNick).map((q, k) => ({ nick: q[0], ini: q[1], bg: q[2], ring: k < 3 ? 'var(--cB6F27A,#B6F27A)' : 'rgba(var(--r255-255-255,255,255,255),0.14)', open: () => set({ artist: q[0], aUnder: false }) })).map((q, k, arr) => arr[(k + aNick.length) % arr.length]).map((q, k) => ({ ...q, ring: k < 3 ? 'var(--cB6F27A,#B6F27A)' : 'rgba(var(--r255-255-255,255,255,255),0.14)' })),
           aFollow: fol, aFollowLabel: fol ? 'ты подписан ✓' : 'подписаться', aFollowBg: fol ? 'rgba(var(--r255-255-255,255,255,255),0.08)' : 'var(--cE3E8EC,#E3E8EC)', aFollowCol: fol ? 'var(--cE3E8EC,#E3E8EC)' : 'var(--c1E2428,#1E2428)',
@@ -2488,8 +2607,8 @@ class Component extends DCLogic {
           otProdOpen: () => set({ artist: ot.prod, aUnder: false })
         };
       })(),
-      draft: s.draft, onDraft: (e) => set({ draft: e.target.value }), postChips: [['✦ ищу фит', 'ищу фит: '], ['◐ из студии', 'сижу в студии, '], ['вопрос', 'вопрос к залу: ']].map(([t, v]) => ({ t, go: () => set({ draft: v }) })), pubBg: s.draft.trim() ? OR : 'var(--c56616A,#56616A)',
-      publish: () => { const tx = s.draft.trim(); if (tx) set({ draft: '', myPosts: [{ id: 'm' + Date.now(), who: (s.obNick || '').trim() || 'твой_ник', ini: ((s.obNick || '').trim() || 'я')[0].toUpperCase(), av: s.meAv || 'var(--c4A545C,#4A545C)', ago: 'сейчас', text: tx, likes: 0, cms: 0 }].concat(s.myPosts) }); },
+      draft: s.draft, onDraft: (e) => set({ draft: e.target.value }), postChips: [['✦ ищу фит', 'ищу фит: '], ['◐ из студии', 'сижу в студии, '], ['вопрос', 'вопрос к залу: ']].map(([t, v]) => ({ t, go: () => set({ draft: v }) })), postPhotoPick: () => FHL.on && FHL.postPhotoPick(), postPhotoBg: FHL.on && FHL.postPhoto() ? 'url(' + FHL.postPhoto() + ') center/cover' : 'rgba(var(--r255-255-255,255,255,255),0.06)', postPhotoIcon: FHL.on && FHL.postPhoto() ? '' : '▣', postPhotoHide: FHL.on ? '' : 'display: none !important; ', pubBg: (s.draft.trim() || (FHL.on && FHL.postPhoto())) ? OR : 'var(--c56616A,#56616A)',
+      publish: () => { const tx = s.draft.trim(); if (FHL.on) return FHL.postCreate(this, tx); if (tx) set({ draft: '', myPosts: [{ id: 'm' + Date.now(), who: (s.obNick || '').trim() || 'твой_ник', ini: ((s.obNick || '').trim() || 'я')[0].toUpperCase(), av: s.meAv || 'var(--c4A545C,#4A545C)', ago: 'сейчас', text: tx, likes: 0, cms: 0 }].concat(s.myPosts) }); },
       subChats: () => set({ sub: 'chats' }), subFits: () => set({ sub: 'fits' }), subAct: () => set({ sub: 'act' }),
       scCol: s.sub === 'chats' ? INK : MU, sfCol: s.sub !== 'act' ? INK : MU, saCol: s.sub === 'act' ? INK : MU,
       scLine: s.sub === 'chats' ? INK : 'transparent', sfLine: s.sub !== 'act' ? INK : 'transparent', saLine: s.sub === 'act' ? INK : 'transparent',
@@ -2571,24 +2690,24 @@ class Component extends DCLogic {
         const gl = GEN.filter((g) => (s.obG || {})[g]).slice(0, 2), roleLine = [RL[s.obRole] || 'хитмейкер'].concat(gl.length ? gl : ['эмо-рэп']).join(' · ');
         const ringOn = '0 0 0 2px var(--c1E2428,#1E2428), 0 0 0 4px var(--cB6F27A,#B6F27A), 0 0 14px rgba(var(--r182-242-122,182,242,122),0.45)';
         const CO = [
-          ['тап — играть, свайп — оценить', 'тап по обложке — играть и пауза. вправо — ЖАРА, демка уйдёт в понравившиеся. влево — СКИП. автор видит только жару.', '300px', 'sw', 0],
+          ['тап — играть, свайп — оценить', 'тап по обложке — играть и пауза. вправо — МЯСО, демка уйдёт в понравившиеся. влево — СКИП. автор видит только мясо.', '300px', 'sw', 0],
           ['тяни карточку вверх', 'откроется страница демки — там всё главное. покажу, что где.', '230px', 'up', 0],
           ['комменты живут на волне', 'точки — комменты к конкретной секунде. дойдёт до точки — всплывёт. одинаковые рядом склеиваются в ×N — тап перемотает на начало серии.', '96px', 'none', 1],
           ['текст — прямо на обложке', 'кнопка «текст» в углу обложки. листай пальцем, «обложка» — назад.', '400px', 'none', 1],
           ['ниже — саундгудизер', 'одна ручка, четыре режима: текст, подача, бит, вайб (×1,5). автор получит сводку, а все увидят среднюю.', '96px', 'knob', 1],
           ['позвать на фит', 'понравился автор — зови. примет — вас обоих перекинет в Telegram. круглая кнопка рядом — трек в чат, слушать в фоне.', 'auto', 'down', 1, -32],
-          [FHL.on ? 'ты в бете' : 'демки · студия · посты', FHL.on ? 'сейчас тут только демки. студия битов и посты откроются чуть позже — пиши, чего не хватает.' : 'сверху три вкладки. демки — свайпы. студия — витрина битов и сведение до/после. посты — что у людей на уме.', '128px', 'up', 1, 0],
+          ['демки · студия · посты', 'сверху три вкладки. демки — свайпы. студия — витрина битов и сведение до/после. посты — что у людей на уме.', '128px', 'up', 1, 0],
           ['форс — чарт недели', 'топ-8 демок по прослушиваниям и лайкам. обновляется раз в неделю — попади в восьмёрку.', 'auto', 'down', 1, -75],
           ['фиты', 'тут твои фиты и запросы. позвали — примешь, и вас обоих перекинет в Telegram.', 'auto', 'down', 1, 75],
           ['профиль и настройки', 'твой вкус, прослушивания и биты. «настройки» на баннере — тема и уведомления. «изменить» справа — ник, ава и баннер.', '97px', 'up', 1, -118],
-          ['твоя очередь', '+ внизу — залить демку, бит, работу до/после или пост. отдай демку на растерзание.', 'auto', 'down', 0, 0]
+          ['твоя очередь', '+ внизу — залить демку, бит, работу до/после или пост. отдай демку на растерзание. пересмотреть обучение можно в любой момент — кнопка в самом низу профиля.', 'auto', 'down', 0, 0]
         ], c = s.coach, cc = CO[c] || CO[0], CSC = { 2: { ot: dk0.id, cdraft: '' }, 3: { ot: dk0.id, lyrOpen: true }, 4: { ot: dk0.id }, 5: { ot: dk0.id }, 7: { tab: 'chart' }, 8: { tab: 'chats' }, 9: { tab: 'me' } }, CGO = (p) => ({ coach: p, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks', ...(CSC[p] || {}) }), CEND = { coach: null, ot: null, lyrOpen: false, tab: 'feed', mode: 'tracks' };        return {
           obOpen: ob !== null && ob !== undefined, ob0: ob === 0, ob1: ob === 1, ob2: ob === 3, ob3: ob === 4, ob4: ob === 5, obFace: ob === 2, obShowTop: ob >= 1 && ob <= 4,
           obBnBg: BN[bi][1], obBnVid: false, obAvBg: avBg, obIni: avIni, obAvPop: (s.obAvK || 0) % 2 ? 'pop' : 'pop2',
           obBns: BN.map((b, k) => { const upl = k === 3, has = !!s.obBnUp; return { name: upl ? 'загрузить свой баннер' : 'баннер ' + b[0].toLowerCase(), tag: upl ? (has ? 'СВОЁ' : '+ СВОЁ') : b[0], bg: upl && !has ? 'transparent' : b[1], bd: upl && !has ? '1px dashed rgba(var(--r255-255-255,255,255,255),0.24)' : '0', on: k === bi ? 'true' : 'false', ring: k === bi ? ringOn : 'inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.1)', pick: () => { if (upl && FHL.on) return FHL.pickBn(() => this.setState({ obBn: 3, obBnUp: true })); if (upl) { set({ obBn: 3, obBnUp: true }); toast('откроем галерею — выбери фото, обрежем под баннер'); } else set({ obBn: k }); } }; }),
           obAvs: ['tg', 'none', 'up'].map((k) => { const on = k === am; return { name: AVM[k][0], label: { tg: 'из TG', none: 'без', up: '↑ загрузить' }[k], bg: AVM[k][1], ini: k === 'none' ? (nk || 'я')[0].toUpperCase() : '', on: on ? 'true' : 'false', ring: on ? ringOn : 'inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.1)', col: on ? 'var(--cF4F7F9,#F4F7F9)' : 'var(--cAAB4BC,#AAB4BC)', pick: () => { if (k === 'up' && FHL.on) return FHL.pickAv(() => this.setState({ obAv: 'up', obAvK: (this.state.obAvK || 0) + 1 })); set({ obAv: k, obAvK: (s.obAvK || 0) + 1, meAv: AVM[k][1] }); if (k === 'up') toast('откроем галерею — выбери фото, обрежем в круг'); } }; }),
           obFaceBtn: s.faceOnly ? 'сохранить' : 'дальше', faceOnly: !!s.faceOnly, faceTitle: s.faceOnly ? 'профиль' : 'ава', faceSub: s.faceOnly ? 'ник, баннер и ава. так тебя увидят' : 'баннер и аватарка. так тебя увидят в профиле', obCount: s.faceOnly ? '' : '0' + Math.min(ob, 4) + '/04', obUpload: () => FHL.on ? FHL.pickAv(() => this.setState({ obAv: 'up', obAvK: (this.state.obAvK || 0) + 1 })) : toast('откроем галерею телефона — выбери фото, обрежем в круг'),
-          meBnBg: BN[bi][1], meBnVid: false, meAvBg: avBg, meIni: avIni, meRoleLine: roleLine, meIsBeat: !FHL.on && s.obRole === 'beat', meIsMix: !FHL.on && s.obRole === 'mix', meMixGo: () => set({ tab: 'feed', mode: 'studio', stSeg: 'mix' }), meBeats: (s.myBeats || []).map((b) => ({ ...b, open: () => set({ tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все', now: b.id, tick: 0 }) })), meBeatsEmpty: !(s.myBeats || []).length, ...(() => { const RA = FHL.on ? [] : Object.values(s.ratedAx || {}), base = FHL.on ? FHL.myTaste() : [7.0, 8.2, 6.4, 8.8], n = FHL.on ? FHL.myTasteN() : RA.length; const v = FHL.on ? base : base.map((b, i) => (b * 3 + RA.reduce((a, r) => a + r[i], 0)) / (3 + n)); const e = eqOf(v); return { meEqLine: e.line, meEqFill: e.fill, meEqPts: e.pts, meEqNote: FHL.on && !n ? 'оцени пару демок — тут появится твой вкус' : FHL.on ? e.note + ' · по ' + n + ' оценкам' : n ? e.note + ' · из ' + n + ' оценок' : e.note + ' · уточнится по твоим оценкам' }; })(),
+          meBnBg: BN[bi][1], meBnVid: false, meAvBg: avBg, meIni: avIni, meRoleLine: roleLine, meIsBeat: s.obRole === 'beat', meIsMix: s.obRole === 'mix', meMixGo: () => set({ tab: 'feed', mode: 'studio', stSeg: 'mix' }), meBeats: (FHL.on ? FHL.myBeats(KN) : (s.myBeats || [])).map((b) => ({ ...b, open: () => set({ tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все', now: b.id, tick: 0 }) })), meBeatsEmpty: !(FHL.on ? FHL.myBeats(KN) : (s.myBeats || [])).length, ...(() => { const RA = FHL.on ? [] : Object.values(s.ratedAx || {}), base = FHL.on ? FHL.myTaste() : [7.0, 8.2, 6.4, 8.8], n = FHL.on ? FHL.myTasteN() : RA.length; const v = FHL.on ? base : base.map((b, i) => (b * 3 + RA.reduce((a, r) => a + r[i], 0)) / (3 + n)); const e = eqOf(v); return { meEqLine: e.line, meEqFill: e.fill, meEqPts: e.pts, meEqNote: FHL.on && !n ? 'оцени пару демок — тут появится твой вкус' : FHL.on ? e.note + ' · по ' + n + ' оценкам' : n ? e.note + ' · из ' + n + ' оценок' : e.note + ' · уточнится по твоим оценкам' }; })(),
           editFace: () => set({ ob: 2, faceOnly: true }),
           obBars: [1, 2, 3, 4].map((n) => ({ bg: s.faceOnly ? 'transparent' : n <= ob ? 'var(--cB6F27A,#B6F27A)' : 'var(--c4A545C,#4A545C)' })), 
           obStart: () => set({ ob: 1 }), obBack: () => set(s.faceOnly ? { ob: null, faceOnly: false } : { ob: Math.max(0, ob - 1) }),
@@ -2600,7 +2719,7 @@ class Component extends DCLogic {
           obGenreBtn: gN ? 'дальше · ' + gN : 'выбери хоть один',
           obNickUp: (nk || 'ты').toUpperCase(), obDoneSub: ({ hit: 'залей демку. всё равно никто не услышит. шучу, услышат', beat: 'не забудь войстег, они уже открывают флку', mix: 'спаси их демки. сами они не справятся', ear: 'стань главным олдом' })[s.obRole] || 'залей демку. всё равно никто не услышит. шучу, услышат',
           obFinish: () => FHL.on ? FHL.register(this, s) : set({ ob: null, coach: 0, tab: 'feed', mode: 'tracks' }),
-          restartOb: () => set({ ob: 0, obNick: '', obRole: null, obG: {}, obBn: 0, obAv: 0, faceOnly: false, coach: null, obSeed: (s.obSeed || 0) + 1 }),
+          restartOb: () => set({ coach: 0, ot: null, lyrOpen: false, setOpen: false, artist: null, tab: 'feed', mode: 'tracks', di: 0 }),
           meNick: nk || 'твой_ник',
           postHint: ['на чём сидишь?', 'напиши то, что удалишь через час', 'покажи руки'][(s.phSeed || 0) % 3], cmHint: ['переслушай на утро', 'работу пока не бросай', 'это так нишево'][((s.phSeed || 0) + (s.di || 0)) % 3],
           coachOpen: c !== null && c !== undefined && !(ob !== null && ob !== undefined), coachTop: cc[3] === 'down' ? 'auto' : cc[2], coachBot: cc[3] === 'down' ? '66px' : 'auto', coachAx: (cc[5] || 0) + 'px', coachTitle: cc[0], coachText: cc[1], coachCount: String((c || 0) + 1).padStart(2, '0') + '/' + String(CO.length).padStart(2, '0'),
@@ -2666,7 +2785,7 @@ class Component extends DCLogic {
       })(),
       mine: (() => { const pins = FHL.on ? FHL.pinTitles() : ((s.prefs || {}).pins || []); const pk = (x) => { const i = pins.indexOf(x.f); return i < 0 ? 0 : 10 - i; }; const tog = (f) => () => { const on = pins.indexOf(f) >= 0; if (!on && pins.length >= 3) return toast('закрепить можно до 3 демок'); if (FHL.on) { FHL.pin(f, !on); return toast(on ? 'откреплено' : 'закреплено — встанет наверх'); } const p = { ...s.prefs, pins: on ? pins.filter((x) => x !== f) : pins.concat([f]) }; set({ prefs: p }); FHSAVE({ theme: s.theme, prefs: p }); toast(on ? 'откреплено' : 'закреплено — встанет наверх'); }; return mine.map((m) => { const on = pins.indexOf(m.f) >= 0; return { ...m, pinOn: on, pinTog: tog(m.f), pinCol: on ? OR : 'var(--c97A2AB,#97A2AB)', pinBd: on ? 'rgba(var(--r182-242-122,182,242,122),0.5)' : 'rgba(var(--r255-255-255,255,255,255),0.14)', pinLbl: on ? 'открепить' : 'закрепить' }; }).sort((a, b) => pk(b) - pk(a)); })(), myCount: pad(mine.length), upload: () => set({ upOpen: true, upKind: 'track' }), uploadLabel: '+ залить демку',
       lyrLabel: s.lyrOpen ? 'свернуть' : 'весь текст', lyrH: s.lyrOpen ? 'none' : '78px', toggleLyr: () => set({ lyrOpen: !s.lyrOpen }),
-      createOpen: !!s.createOpen, openCreate: () => set(FHL.on ? { upOpen: true, upKind: 'track' } : { createOpen: true }), closeCreate: () => shut('cr', { createOpen: false }), setOpen: !!s.setOpen, openSet: () => set({ setOpen: true }), closeSet: () => shut('set', { setOpen: false }), setCl: cl('set'), thCl: s.theme && s.theme !== 'std' ? ' th-' + s.theme : '', themes: TH.map((t) => ({ ...t, on: s.theme === t.id, led: s.theme === t.id ? t.acc : 'rgb(18,23,26)', pick: () => { set({ theme: t.id }); FHSAVE({ theme: t.id, prefs: s.prefs }); } })), calmCl: (s.prefs || {}).calm ? ' fhcalm' : '', animRows: [['calm', 'меньше анимаций', 'без покачиваний и всплытий — спокойнее и быстрее']].map(prow), noteRows: [['nLike', 'лайки', 'когда лайкают твою демку или пост'], ['nCm', 'комменты на волне', 'когда пишут на твою демку'], ['nBeat', 'новые биты подписок', 'когда битмейкеры, на которых подписан, выкладывают бит'], ['nNew', 'новые демки подписок', 'когда выкладывают те, на кого подписан']].map(prow), tgLink: (s.prefs || {}).tg || '', onTgLink: (e) => { const v = e.target.value.trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, ''); const p = { ...s.prefs, tg: v }; set({ prefs: p }); FHSAVE({ theme: s.theme, prefs: p }); }, meTg: TGU ? '@' + TGU : '', meTgUrl: 'https://t.me/' + TGU, faceFromSet: () => shut('set', { setOpen: false, ob: 2, faceOnly: true }), 
+      createOpen: !!s.createOpen, openCreate: () => set({ createOpen: true }), closeCreate: () => shut('cr', { createOpen: false }), setOpen: !!s.setOpen, openSet: () => set({ setOpen: true }), closeSet: () => shut('set', { setOpen: false }), setCl: cl('set'), thCl: s.theme && s.theme !== 'std' ? ' th-' + s.theme : '', themes: TH.map((t) => ({ ...t, on: s.theme === t.id, led: s.theme === t.id ? t.acc : 'rgb(18,23,26)', pick: () => { set({ theme: t.id }); FHSAVE({ theme: t.id, prefs: s.prefs }); } })), calmCl: (s.prefs || {}).calm ? ' fhcalm' : '', animRows: [['calm', 'меньше анимаций', 'без покачиваний и всплытий — спокойнее и быстрее']].map(prow), noteRows: [['nLike', 'лайки', 'когда лайкают твою демку или пост'], ['nCm', 'комменты на волне', 'когда пишут на твою демку'], ['nBeat', 'новые биты подписок', 'когда битмейкеры, на которых подписан, выкладывают бит'], ['nNew', 'новые демки подписок', 'когда выкладывают те, на кого подписан']].map(prow), tgLink: (s.prefs || {}).tg || '', onTgLink: (e) => { const v = e.target.value.trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, ''); const p = { ...s.prefs, tg: v }; set({ prefs: p }); FHSAVE({ theme: s.theme, prefs: p }); }, meTg: TGU ? '@' + TGU : '', meTgUrl: 'https://t.me/' + TGU, faceFromSet: () => shut('set', { setOpen: false, ob: 2, faceOnly: true }), 
       createItems: [
         { icon: '♪', title: 'демка', sub: 'отдай демку на растерзание', bg: 'var(--cB6F27A,#B6F27A)', go: () => set({ createOpen: false, upOpen: true, upKind: 'track' }) },
         { icon: '◉', title: 'бит', sub: 'в витрину битов. в ленту демок не попадёт', bg: 'var(--pCDBEFF,#CDBEFF)', go: () => set({ createOpen: false, beatUp: true, buTitle: '', buBpm: 140, buKey: 'Am', buTerm: 'бесплатно', buGenre: '', buTune: 440 }) },
