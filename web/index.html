@@ -281,6 +281,28 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <button onClick="{{modePosts}}" style="height: 36px; width: 100%; padding: 0; border: 0; background: transparent; color: {{mpCol}}; font: 700 15px 'Golos Text', sans-serif; display: flex; justify-content: center"><span class="flseg"><i style="background: {{mpLine}}; box-shadow: 0 0 6px {{mpLine}}, inset 0 0 0 1px rgba(var(--r0-0-0,0,0,0),0.45)"></i>посты</span></button>
 </div>
 
+<sc-if value="{{allOn}}" hint-placeholder-val="{{false}}">
+<div class="fadein" style="padding: 4px 0 24px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px">
+<button class="flb" onClick="{{allBack}}" aria-label="назад" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: rgba(var(--r255-255-255,255,255,255),0.08); color: var(--cE3E8EC,#E3E8EC); display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font: 600 13px/1 Handjet, monospace; letter-spacing: 2px; color: var(--c97A2AB,#97A2AB)">ВСЕ ДЕМКИ</div><div style="margin-top: 5px; font: 800 20px/1.1 'Exo 2', sans-serif; letter-spacing: -0.3px">всё, что есть на площадке</div></div>
+<span style="font: 600 22px/1 Handjet, monospace; color: var(--cB6F27A,#B6F27A)">{{allCount}}</span>
+</div>
+<sc-if value="{{allLoading}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 0; text-align: center; font: 500 15px 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC)">загружаю…</div></sc-if>
+<sc-if value="{{allEmpty}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 0; text-align: center; font: 500 15px 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC)">тут пока пусто — залей первую демку</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{allRows}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 6px; border-radius: 6px; background: {{r.rowBg}}">
+<button onClick="{{r.open}}" aria-label="открыть {{r.title}}" style="flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left">
+<span style="width: 52px; height: 52px; flex: none; border-radius: 4px; background: {{r.cover}}"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px"><span style="font: 700 15px/1.2 'Golos Text', sans-serif; color: var(--cF4F7F9,#F4F7F9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span><span style="font: 500 13px/1.2 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.who}} · {{r.dur}}</span></span>
+</button>
+<button class="flpad" onClick="{{r.play}}" aria-label="{{r.playLabel}}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; background: {{r.btnBg}}; color: {{r.btnCol}}; display: grid; place-items: center; font: 700 14px/1 'Golos Text', sans-serif">{{r.icon}}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{deckEndOn}}" hint-placeholder-val="{{false}}">
 <div class="fadein" style="height: 630px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 12px">
 <div style="font: 600 14px/1 Handjet, monospace; letter-spacing: 2px; color: var(--c97A2AB,#97A2AB)">КОНЕЦ ЛЕНТЫ</div>
@@ -293,6 +315,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <button class="flp" onClick="{{endChart}}" style="margin-top: 34px; width: 100%; max-width: 300px; height: 52px; border: 0; border-radius: 6px; background: var(--cB6F27A,#B6F27A); color: var(--c1E2428,#1E2428); font: 800 15px 'Golos Text', sans-serif">открыть форс недели</button>
 <button class="flb" onClick="{{endUpload}}" style="margin-top: 10px; width: 100%; max-width: 300px; height: 52px; border: 0; border-radius: 6px; background: rgba(var(--r255-255-255,255,255,255),0.08); color: var(--cE3E8EC,#E3E8EC); font: 700 15px 'Golos Text', sans-serif">залить свою демку</button>
 <button onClick="{{endRestart}}" style="margin-top: 6px; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--c97A2AB,#97A2AB); font: 600 14px 'Golos Text', sans-serif">переслушать ленту</button>
+<button class="flb" onClick="{{endAll}}" style="margin-top: 4px; height: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; color: var(--cB6F27A,#B6F27A); font: 700 14px 'Golos Text', sans-serif">все демки на площадке ›</button>
 </div>
 </sc-if>
 <sc-if value="{{showTracks}}" hint-placeholder-val="{{true}}">
@@ -621,7 +644,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 </sc-for>
 </div>
 </div>
-<button onClick="{{restartOb}}" style="align-self: center; height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--c7E8A94,#7E8A94); font: 600 13px 'Golos Text', sans-serif">↺ пересмотреть обучение</button>
+<button onClick="{{restartOb}}" style="align-self: center; height: 44px; padding: 0 16px; border: 0; border-radius: 8px; box-shadow: {{restartRing}}; transition: box-shadow .3s ease, color .3s ease; background: transparent; color: {{restartCol}}; font: 600 13px 'Golos Text', sans-serif">↺ пересмотреть обучение</button>
 </div>
 </div>
 </sc-if>
@@ -1152,7 +1175,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
 <div style="font: 800 18px/1.25 'Exo 2', sans-serif; letter-spacing: -0.3px; color: var(--cF4F7F9,#F4F7F9)">{{coachTitle}}</div>
 <div style="font: 500 14px/1.45 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC)">{{coachText}}</div>
-<div style="margin-top: 6px; display: flex; gap: 8px"><sc-if value="{{coachHasPrev}}" hint-placeholder-val="{{false}}"><button class="flk" onClick="{{coachPrev}}" aria-label="назад" style="width: 44px; height: 44px; flex: none; padding: 0; background-color: var(--c2E353A,#2E353A); color: var(--cE3E8EC,#E3E8EC); display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><button class="flk" onClick="{{coachSkip}}" style="height: 44px; flex: none; padding: 0 14px; background-color: var(--c2E353A,#2E353A); color: var(--cAAB4BC,#AAB4BC); font: 700 13px 'Golos Text', sans-serif">пропустить</button><button class="flp" onClick="{{coachNext}}" style="flex: 1; min-width: 0; height: 44px; border: 0; border-radius: 6px; background: var(--cB6F27A,#B6F27A); color: var(--c1E2428,#1E2428); font: 800 15px 'Golos Text', sans-serif">{{coachBtn}}</button></div>
+<div style="margin-top: 6px; display: flex; gap: 8px"><sc-if value="{{coachHasPrev}}" hint-placeholder-val="{{false}}"><button class="flk" onClick="{{coachPrev}}" aria-label="назад" style="width: 44px; height: 44px; flex: none; padding: 0; background-color: var(--c2E353A,#2E353A); color: var(--cE3E8EC,#E3E8EC); display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><button class="flk" onClick="{{coachSkip}}" style="{{coachLockSt}}transition: opacity .3s ease; height: 44px; flex: none; padding: 0 14px; background-color: var(--c2E353A,#2E353A); color: var(--cAAB4BC,#AAB4BC); font: 700 13px 'Golos Text', sans-serif">пропустить</button><button class="flp" onClick="{{coachNext}}" aria-disabled="{{coachWait}}" style="flex: 1; min-width: 0; height: 44px; border: 0; border-radius: 6px; background: {{coachNextBg}}; transition: background-size 1s linear; color: var(--c1E2428,#1E2428); font: 800 15px 'Golos Text', sans-serif">{{coachBtn}}</button></div>
 </div>
 </div><sc-if value="{{cDown}}" hint-placeholder-val="{{false}}"><div class="cup" aria-hidden="true" style="color: var(--cB6F27A,#B6F27A); position: relative; left: {{coachAx}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
 </div>
@@ -1352,6 +1375,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   }
 
   var lastTheme = null, lastOb, backFn = null;
+  var cloud = inTg && W.CloudStorage && (!W.isVersionAtLeast || W.isVersionAtLeast('6.9')) ? W.CloudStorage : null;
 
   function topBack() {
     // самая верхняя (последняя в разметке) видимая кнопка «назад» / «закрыть»
@@ -1373,6 +1397,8 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     if (!inTg) return;
     // цвет шапки Telegram под тему
     if (st.theme !== lastTheme && typeof TH !== 'undefined') {
+      // тема живёт и в облаке Telegram — переживёт очистку кэша и другой телефон
+      if (lastTheme !== null && cloud) try { cloud.setItem('fh_theme', st.theme || 'std'); } catch (e) {}
       lastTheme = st.theme;
       var t = TH.find(function (x) { return x.id === st.theme; }) || TH[0];
       var hex = function (rgb) { var n = (rgb.match(/\d+/g) || [0, 0, 0]).slice(0, 3); return '#' + n.map(function (v) { return ('0' + (+v).toString(16)).slice(-2); }).join(''); };
@@ -1397,6 +1423,11 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       if (W.disableVerticalSwipes) W.disableVerticalSwipes();   // свайп вниз по ленте не закрывает приложение
       W.BackButton.onClick(function () { var b = topBack(); if (b) b.click(); });
       document.documentElement.classList.add('in-tg');
+      if (cloud) try {
+        cloud.getItem('fh_theme', function (err, v) {
+          if (!err && v && typeof TH !== 'undefined' && TH.some(function (x) { return x.id === v; }) && v !== app.state.theme) app.setState({ theme: v });
+        });
+      } catch (e) {}
     }
   };
 })();
@@ -1508,7 +1539,19 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       version: c.version, release: c.release, previewAt: c.previewAt, ownerNick: c.owner && c.owner.nick, featNick: c.feat && c.feat.nick, featOk: c.featOk,
       fol: c.fol, pinOn: !!c.pinOn, week: c.week, isTrend: !!c.isTrend, created: c.created
     };
-    D[c.id] = t; return t;
+    D[c.id] = t; markLiked(c.id, c.myReact === 'fire'); return t;
+  }
+  // «мясо», поставленное раньше (с сервера), показываем везде: в ленте, на странице демки, в плеере.
+  // нажатое в этом запуске — главнее (лежит в state.liked)
+  var LK = {}, lkT = null;
+  function markLiked(id, on) {
+    if (!on || LK[id]) return; LK[id] = true;
+    if (!lkT) lkT = setTimeout(function () {
+      lkT = null; if (!app) return;
+      var cur = app.state.liked || {}, nx = Object.assign({}, cur), ch = false;
+      for (var k in LK) if (nx[k] === undefined) { nx[k] = true; ch = true; }
+      if (ch) app.setState({ liked: nx });
+    }, 0);
   }
   function isMine(t) { return L.me && t.ownerNick && t.ownerNick === L.me.nick; }
 
@@ -1546,11 +1589,19 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     if (av === 'up') L.av = { path: m.av, url: m.avUrl };
     var n = m.notify || {};
     app.setState({ obNick: m.nick, obRole: m.role === 'listen' ? 'ear' : m.role, obG: g, obAv: av, obBn: bi, obBnUp: bi === 3,
-      prefs: Object.assign({}, app.state.prefs, { status: m.status || '', nLike: n.nLike !== false, nCm: n.nCm !== false, nNew: n.nNew !== false }) });
+      prefs: Object.assign({}, app.state.prefs, { status: m.status || '', nLike: n.nLike !== false, nCm: n.nCm !== false, nNew: n.nNew !== false, nSg: n.nSg !== false, nTrk: n.nTrk !== false }) });
   }
 
   // ───────── то, что читает приложение ─────────
   L.T = function () { var o = []; for (var k in D) if (!isMine(D[k])) o.push(D[k]); return o; };
+  // все демки площадки — список в конце ленты
+  var ALL = null;
+  L.all = function () { return ALL ? ALL.map(function (id) { return D[id]; }).filter(Boolean) : null; };
+  L.allLoad = function () {
+    if (busy.all) return; busy.all = 1;
+    api('all_demos').then(function (r) { ALL = r.map(function (c) { return card(c).id; }); rr(); })
+      .catch(function (e) { if (!ALL) ALL = []; fail(e); }).then(function () { delete busy.all; });
+  };
   L.deck = function () { return L.feed.map(function (t) { return t.id; }); };
   L.force = function () { var f = {}; L.feed.forEach(function (t) { if (t.isTrend) f[t.id] = 1; }); return f; };
   L.pv = function (id) { var t = D[strip(id)]; return t ? t.previewAt || 0 : 0; };
@@ -1626,6 +1677,10 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     var inv = Object.assign({}, app.state.inv || {});
     (L.fitsData.incoming || []).forEach(function (f) { if (f.status === 'ok') inv[f.id] = 'yes'; else if (f.status === 'skip') inv[f.id] = 'no'; });
     app.state.inv = inv;
+    // «позвал на фит» помнится и после перезахода
+    var fits = Object.assign({}, app.state.fits || {});
+    (L.fitsData.outgoing || []).forEach(function (f) { if (f.demo && f.demo.id) fits[f.demo.id] = true; });
+    app.state.fits = fits;
     (L.fitsData.incoming || []).concat(L.fitsData.outgoing || []).forEach(function (f) { face(f.who); });
   }
   L.inv = function () {
@@ -1663,7 +1718,8 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       var base = { who: n, nick: n, time: ago(a.at).replace(' ', ''), ini: u.av ? '' : n[0].toUpperCase(), av: u.av ? 'url(' + u.av + ') center/cover' : colorOf(n), day: dayIdx(a.at), at: a.at };
       if (a.kind === 'fire') return Object.assign(base, { kind: 'like', text: 'поставил мясо «' + a.demo.title + '»' });
       if (a.kind === 'comment') return Object.assign(base, { kind: 'cm', text: 'на ' + mmss(a.sec) + ' в «' + a.demo.title + '»: ' + a.text });
-      return Object.assign(base, { kind: 'sg', text: 'отсаундгудизил «' + a.demo.title + '» на ' + fx(a.total) });
+      var pt = a.parts && a.parts.length === 4 ? ' · текст ' + fx(a.parts[0]) + ' · подача ' + fx(a.parts[1]) + ' · бит ' + fx(a.parts[2]) + ' · вайб ' + fx(a.parts[3]) : '';
+      return Object.assign(base, { kind: 'sg', text: 'отсаундгудизил «' + a.demo.title + '» на ' + fx(a.total) + pt });
     });
     (L.fitsData.incoming || []).forEach(function (f) {
       var n = (f.who && f.who.nick) || '?', u = USERS[n] || {};
@@ -1713,8 +1769,15 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   };
   L.react = function (id, like) {
     id = strip(id); if (!D[id]) return;
-    api('react', { id: id, kind: like ? 'fire' : 'skip' }).catch(fail);
-    if (like) { if (L.libIds.indexOf(id) < 0) L.libIds.unshift(id); D[id].myFire = true; }
+    // двойной тап не шлёт мясо дважды (иначе бот пришлёт трек два раза)
+    if (busy['r' + id] || (like && D[id].myFire)) return;
+    busy['r' + id] = 1;
+    api('react', { id: id, kind: like ? 'fire' : 'skip' }).catch(fail).then(function () { delete busy['r' + id]; });
+    if (like) {
+      if (L.libIds.indexOf(id) < 0) L.libIds.unshift(id); D[id].myFire = true; LK[id] = true;
+      // свайп вправо = мясо: и на странице демки, и в плеере оно уже горит
+      var lk = Object.assign({}, app.state.liked || {}); lk[id] = true; app.setState({ liked: lk });
+    }
   };
   L.like = function (id, on) {
     id = strip(id); if (!D[id]) return;
@@ -1780,7 +1843,28 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   L.saveFace = function (s) { api('profile', profBody(s)).then(function (r) { applyMe(r.me); L.me = r.me; rr(); }).catch(fail); };
   var stT = null;
   L.status = function (v) { clearTimeout(stT); stT = setTimeout(function () { api('profile', { status: v }).catch(fail); }, 900); };
-  L.notify = function (p) { api('profile', { notify: { nLike: !!p.nLike, nCm: !!p.nCm, nNew: !!p.nNew } }).catch(fail); };
+  L.notify = function (p) { api('profile', { notify: { nLike: !!p.nLike, nCm: !!p.nCm, nNew: !!p.nNew, nSg: p.nSg !== false, nTrk: p.nTrk !== false } }).catch(fail); };
+
+  // «слушать в Telegram»: бот присылает файл демки в чат — играет в фоне
+  function openBot(bot) { if (bot) { try { if (W && W.openTelegramLink) return W.openTelegramLink('https://t.me/' + bot); } catch (e) {} } }
+  L.toChat = function (ids, lib) {
+    if (busy.chat) return; busy.chat = 1;
+    toast(lib ? 'бот собирает понравившиеся…' : 'бот присылает демку в чат…');
+    api('to_chat', lib ? { lib: true } : { ids: ids.map(strip) }).then(function (r) {
+      if (r.blocked) {
+        // бот ещё не может писать: просим разрешение и пробуем снова
+        if (W && W.requestWriteAccess) try {
+          return W.requestWriteAccess(function (ok) {
+            if (!ok) return toast('разреши боту писать — иначе ему некуда прислать трек');
+            api('dm_ok').catch(function () {}); delete busy.chat; L.toChat(ids, lib);
+          });
+        } catch (e) {}
+        return toast('открой чат с ботом и нажми «старт» — потом ещё раз');
+      }
+      toast(r.sent === 1 ? 'демка в чате с ботом — слушай в фоне' : 'в чате с ботом: ' + r.sent + ' демок — слушай в фоне');
+      setTimeout(function () { openBot(r.bot || L.bot); }, 700);
+    }).catch(fail).then(function () { delete busy.chat; });
+  };
   L.pickAv = function (cb) { pickImage('av', 512, function (r) { L.av = { path: r.path, url: r.url }; cb && cb(); }); };
   L.pickBn = function (cb) { pickImage('bn', 1280, function (r) { L.bn = { path: r.path, url: r.url }; cb && cb(); }); };
 
@@ -2459,11 +2543,15 @@ class Component extends DCLogic {
     const tc = (t) => (s.tab === t ? OR : MU);
     const mt = pill(s.mode === 'tracks'), mp = pill(s.mode === 'posts'), sc = pill(s.sub === 'chats'), si = pill(s.sub === 'inv');
     const invLeft = INV.filter((v) => !s.inv[v.id]).length;
-    return { liveHide: FHL.on ? 'display: none !important; ' : '', chartEmpty: FHL.on && FHL.chartEmpty(), chartEmptyText: FHL.on ? FHL.chartEmptyText() : '', pickAudio: () => { if (FHL.on) FHL.pickAudio(); }, upVidUrl: FHL.on ? FHL.upVidUrl() : '',
+    if (s.coach === 12 && this._coachBtn !== 12) { this._coachBtn = 12; this._coachT0 = Date.now(); [1, 2, 3].forEach((i) => setTimeout(() => set({ coachTick: i }), i * 1000 + 20)); setTimeout(() => { const b = [...document.querySelectorAll('button')].find((x) => /пересмотреть обучение/.test(x.textContent)); if (b) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 380); } else if (s.coach !== 12) this._coachBtn = null;
+    const coachWait = s.coach === 12 && this._coachT0 ? Math.max(0, 3 - Math.floor((Date.now() - this._coachT0) / 1000)) : 0;
+    const allSrc = s.allOpen ? (FHL.on ? FHL.all() : T) : null;
+    const allRows = (allSrc || []).map((t) => { const on = s.now === t.id; return { title: t.title, who: t.who, dur: t.dur, cover: t.cover, rowBg: on ? 'rgba(var(--r182-242-122,182,242,122),0.12)' : 'var(--c2C3338,#2C3338)', btnBg: on ? 'var(--cB6F27A,#B6F27A)' : 'rgba(var(--r255-255-255,255,255,255),0.08)', btnCol: on ? 'var(--c1E2428,#1E2428)' : 'var(--cE3E8EC,#E3E8EC)', icon: on ? '❚❚' : '▶', playLabel: on ? 'пауза' : 'слушать ' + t.title, open: () => set({ ot: t.id, cdraft: '', lyrOpen: false }), play: () => set(on ? { now: null } : { now: t.id, tick: 0 }) }; });
+    return { allRows, allCount: allSrc ? String(allRows.length) : '', allEmpty: !!allSrc && !allRows.length, allLoading: !!s.allOpen && !allSrc, allBack: () => set({ allOpen: false }), endAll: () => { set({ allOpen: true }); if (FHL.on) FHL.allLoad(); }, coachWait, coachNextBg: s.coach === 12 ? 'linear-gradient(var(--cB6F27A,#B6F27A), var(--cB6F27A,#B6F27A)) left / ' + Math.round((3 - coachWait) / 3 * 100) + '% 100% no-repeat, rgba(var(--r182-242-122,182,242,122),0.28)' : 'var(--cB6F27A,#B6F27A)', coachLockSt: coachWait ? 'opacity: 0.45; pointer-events: none; ' : '', restartRing: s.coach === 12 ? '0 0 0 2px var(--cB6F27A,#B6F27A), 0 0 18px rgba(var(--r182-242-122,182,242,122),0.55)' : 'none', restartCol: s.coach === 12 ? 'var(--cB6F27A,#B6F27A)' : 'var(--c7E8A94,#7E8A94)', liveHide: FHL.on ? 'display: none !important; ' : '', chartEmpty: FHL.on && FHL.chartEmpty(), chartEmptyText: FHL.on ? FHL.chartEmptyText() : '', pickAudio: () => { if (FHL.on) FHL.pickAudio(); }, upVidUrl: FHL.on ? FHL.upVidUrl() : '',
       onFeed: s.tab === 'feed', onChart: s.tab === 'chart', onChats: s.tab === 'chats', onMe: s.tab === 'me',
       goFeed: () => set({ tab: 'feed', bell: false }), goChart: () => set({ tab: 'chart', bell: false }), goChats: () => set({ tab: 'chats', bell: false }), goMe: () => set({ tab: 'me', bell: false }),
       cFeed: tc('feed'), cChart: tc('chart'), cChats: tc('chats'), cMe: tc('me'),
-      showTracks: s.mode === 'tracks' && !deckEnd, deckEndOn: s.mode === 'tracks' && deckEnd, endLiked: libList.length, endSkips: s.skips || 0, endLikedCol: GC(libList.length, 9), endLikedGlow: GG(libList.length, 9), endRestart: () => FHL.on ? FHL.refreshFeed() : set({ di: 0, now: 'a', tick: 41, skips: 0 }), endChart: () => set({ tab: 'chart' }), endUpload: () => set({ upOpen: true, upKind: 'track' }), showPosts: s.mode === 'posts',
+      showTracks: s.mode === 'tracks' && !deckEnd, deckEndOn: s.mode === 'tracks' && deckEnd && !s.allOpen, allOn: s.mode === 'tracks' && deckEnd && !!s.allOpen, endLiked: libList.length, endSkips: s.skips || 0, endLikedCol: GC(libList.length, 9), endLikedGlow: GG(libList.length, 9), endRestart: () => FHL.on ? FHL.refreshFeed() : set({ di: 0, now: 'a', tick: 41, skips: 0 }), endChart: () => set({ tab: 'chart' }), endUpload: () => set({ upOpen: true, upKind: 'track' }), showPosts: s.mode === 'posts',
       modeTracks: () => set({ mode: 'tracks' }), modePosts: () => set({ mode: 'posts' }), modeStudio: () => set({ mode: 'studio' }),
       ...(() => {
         const MW = FHL.on ? FHL.mixes() : [
@@ -2617,8 +2705,8 @@ class Component extends DCLogic {
       dkOpenPage: () => set({ more: false, ot: dk0.id, cdraft: '', lyrOpen: false }), dkRpLabel: dRp ? 'репост сделан' : 'репостнуть',
       dkOpen: () => { if (this._moved) { this._moved = false; return; } dk0.openT(); },
       likedCount: String(libList.length).padStart(3, '0'), libList, noLib: !libList.length,
-      sendTg: () => FHL.on ? toast('скоро: бот будет присылать понравившиеся в чат') : toast(libList.length ? 'бот прислал понравившиеся в чат: ' + libList.length + '. играют в фоне, у каждой демки ссылка на SoundCloud' : 'сначала лайкни пару демок'),
-      sendTg1: () => FHL.on ? FHL.share(ot.id, ot.title) : toast('бот прислал «' + ot.title + '» в чат: файл + ссылка. слушай в фоне'),
+      sendTg: () => FHL.on ? FHL.toChat([], true) : toast(libList.length ? 'бот прислал понравившиеся в чат: ' + libList.length + '. играют в фоне, у каждой демки ссылка на SoundCloud' : 'сначала лайкни пару демок'),
+      sendTg1: () => FHL.on ? FHL.toChat([ot.id]) : toast('бот прислал «' + ot.title + '» в чат: файл + ссылка. слушай в фоне'),
       toastOn: !!s.toast, toastText: s.toast || '',
       ...(() => {
         const PROF = { kosmo: ['битмейкер · рейдж · питер', 'сведу за пиво', 'БИТМЕЙКЕР'], lilvesna: ['рэперша · эмо-рэп · москва', 'пишу в три ночи', 'ХИТМЕЙКЕР'], yung_lena: ['рэперша · плаггнб · казань', 'шкаф = будка', 'ХИТМЕЙКЕР'], nik_808: ['рэпер · андеграунд · тверь', 'первый куплет, не судите', 'ХИТМЕЙКЕР'], sasha: ['сводюсер · спб', 'вокал почище, пожалуйста', 'СВОДЮСЕР'], gl1tch: ['битмейкер · плаггнб', 'архивкор тайп-бит по запросу', 'БИТМЕЙКЕР'], mrak: ['битмейкер · андеграунд', 'бас решает', 'БИТМЕЙКЕР'], dew: ['пока слушает · олд', 'олдил вас всех', 'СЛУШАЕТ'] };
@@ -2693,7 +2781,7 @@ class Component extends DCLogic {
           plOpen: !!s.pl && !!np, plPos: fmt(cur), plDur: fmt(pd), plProg: Math.round(cur / pd * 1000) / 10 + '%',
           plDown: sp.down, plMove: sp.move, plUp: sp.up,
           plBack: () => set({ now: p.id, tick: Math.max(0, cur - 15) }), plFwd: () => set({ now: p.id, tick: Math.min(pd - 1, cur + 15) }),
-          plTg: () => FHL.on ? FHL.share(p.id, p.title) : toast('бот прислал «' + p.title + '» в чат: файл + ссылка на демку. слушай в фоне'),
+          plTg: () => FHL.on ? FHL.toChat([p.id]) : toast('бот прислал «' + p.title + '» в чат: файл + ссылка на демку. слушай в фоне'),
           plPage: () => set({ pl: false, ot: p.id, cdraft: '', lyrOpen: false }), plHasPage: !!T.find((x) => x.id === p.id),
           plLike: () => { set({ liked: { ...(s.liked || {}), [p.id]: !lk } }); if (FHL.on) FHL.like(p.id, !lk); }, plLikeCol: lk ? OR : INK, plLikeFill: lk ? OR : 'none',
           otBars: H.map((h, k) => ({ h, bg: (k + 0.5) / H.length <= oprog ? OR : DIM })), otClip: ((1 - oprog) * 100).toFixed(2) + '%', otClipTr: (() => { const j = this._otLast === undefined || Math.abs(oprog - this._otLast) > 0.04 || s.now !== ot.id || this._scrub; this._otLast = oprog; return j ? 'none' : 'clip-path 1s linear'; })(),
@@ -2747,8 +2835,8 @@ class Component extends DCLogic {
           ['форс — чарт недели', 'топ-8 демок по прослушиваниям и лайкам. обновляется раз в неделю — попади в восьмёрку.', 'auto', 'down', 1, -75],
           ['фиты', 'тут твои фиты и запросы. позвали — примешь, и вас обоих перекинет в Telegram.', 'auto', 'down', 1, 75],
           ['профиль и настройки', 'твой вкус, прослушивания и биты. «настройки» на баннере — тема и уведомления. «изменить» справа — ник, ава и баннер.', '97px', 'up', 1, -118],
-          ['темы', 'четыре темы: стандарт, полночь, фиолет и бело-розовая. тапни любую — приложение сразу перекрасится. сменить можно в любой момент: профиль → «настройки».', 'calc(100% - 240px)', 'none', 1, 0], ['твоя очередь', '+ внизу — залить демку, бит, работу до/после или пост. отдай демку на растерзание. пересмотреть обучение можно в любой момент — кнопка в самом низу профиля.', 'auto', 'down', 0, 0]
-        ], c = s.coach, cc = CO[c] || CO[0], CSC = { 2: { ot: dk0.id, cdraft: '' }, 3: { ot: dk0.id, lyrOpen: true }, 4: { ot: dk0.id }, 5: { ot: dk0.id }, 7: { tab: 'chart' }, 8: { tab: 'chats' }, 9: { tab: 'me' }, 10: { tab: 'me', setOpen: true } }, CGO = (p) => ({ coach: p, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks', ...(CSC[p] || {}) }), CEND = { coach: null, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks' };        return {
+          ['темы', 'четыре темы: стандарт, полночь, фиолет и бело-розовая. тапни любую — приложение сразу перекрасится. сменить можно в любой момент: профиль → «настройки».', 'calc(100% - 240px)', 'none', 1, 0], ['твоя очередь', '+ внизу — залить демку, бит, работу до/после или пост. отдай демку на растерзание.', 'auto', 'down', 0, 0], ['обучение всегда рядом', 'забыл, что где? в самом низу профиля — «↺ пересмотреть обучение». пройдёшь заново в любой момент.', '16px', 'none', 1, 0]
+        ], c = s.coach, cc = CO[c] || CO[0], CSC = { 2: { ot: dk0.id, cdraft: '' }, 3: { ot: dk0.id, lyrOpen: true }, 4: { ot: dk0.id }, 5: { ot: dk0.id }, 7: { tab: 'chart' }, 8: { tab: 'chats' }, 9: { tab: 'me' }, 10: { tab: 'me', setOpen: true }, 12: { tab: 'me' } }, CGO = (p) => ({ coach: p, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks', ...(CSC[p] || {}) }), CEND = { coach: null, ot: null, lyrOpen: false, setOpen: false, tab: 'feed', mode: 'tracks' };        return {
           obOpen: ob !== null && ob !== undefined, ob0: ob === 0, ob1: ob === 1, ob2: ob === 3, ob3: ob === 4, ob4: ob === 5, obFace: ob === 2, obShowTop: ob >= 1 && ob <= 4,
           obBnBg: BN[bi][1], obBnVid: false, obAvBg: avBg, obIni: avIni, obAvPop: (s.obAvK || 0) % 2 ? 'pop' : 'pop2',
           obBns: BN.map((b, k) => { const upl = k === 3, has = !!s.obBnUp; return { name: upl ? 'загрузить свой баннер' : 'баннер ' + b[0].toLowerCase(), tag: upl ? (has ? 'СВОЁ' : '+ СВОЁ') : b[0], bg: upl && !has ? 'transparent' : b[1], bd: upl && !has ? '1px dashed rgba(var(--r255-255-255,255,255,255),0.24)' : '0', on: k === bi ? 'true' : 'false', ring: k === bi ? ringOn : 'inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.1)', pick: () => { if (upl && FHL.on) return FHL.pickBn(() => this.setState({ obBn: 3, obBnUp: true })); if (upl) { set({ obBn: 3, obBnUp: true }); toast('откроем галерею — выбери фото, обрежем под баннер'); } else set({ obBn: k }); } }; }),
@@ -2771,7 +2859,7 @@ class Component extends DCLogic {
           postHint: ['на чём сидишь?', 'напиши то, что удалишь через час', 'покажи руки'][(s.phSeed || 0) % 3], cmHint: ['переслушай на утро', 'работу пока не бросай', 'это так нишево'][((s.phSeed || 0) + (s.di || 0)) % 3],
           coachOpen: c !== null && c !== undefined && !(ob !== null && ob !== undefined), coachTop: cc[3] === 'down' ? 'auto' : cc[2], coachBot: cc[3] === 'down' ? '66px' : 'auto', coachAx: (cc[5] || 0) + 'px', coachTitle: cc[0], coachText: cc[1], coachCount: String((c || 0) + 1).padStart(2, '0') + '/' + String(CO.length).padStart(2, '0'),
           cSwipe: cc[3] === 'sw', cTap: cc[3] === 'tap', cUp: cc[3] === 'up', cDown: cc[3] === 'down', cKnob: cc[3] === 'knob',
-          coachBtn: c === CO.length - 1 ? 'понял' : 'дальше', coachNext: () => set(c >= CO.length - 1 ? CEND : CGO(c + 1)), coachSkip: () => set(CEND), coachSegs: CO.map((x, i) => ({ w: i <= (c || 0) ? '100%' : '0%', cls: i === (c || 0) ? ((c || 0) % 2 ? 'segA' : 'segB') : '' })), coachCardCls: (c || 0) % 2 ? 'cardA' : 'cardB', coachHasPrev: (c || 0) > 0,
+          coachBtn: c === CO.length - 1 ? (coachWait ? 'понял · ' + coachWait : 'понял') : 'дальше', coachNext: () => { if (c >= CO.length - 1 && coachWait) return; set(c >= CO.length - 1 ? CEND : CGO(c + 1)); }, coachSkip: () => { if (coachWait) return; set(CEND); }, coachSegs: CO.map((x, i) => ({ w: i <= (c || 0) ? '100%' : '0%', cls: i === (c || 0) ? ((c || 0) % 2 ? 'segA' : 'segB') : '' })), coachCardCls: (c || 0) % 2 ? 'cardA' : 'cardB', coachHasPrev: (c || 0) > 0,
           coachPrev: () => set(CGO(Math.max(0, (c || 0) - 1))),
           coachPe: c === 10 ? 'none' : 'auto', coachDim: cc[4] ? 'rgba(var(--r30-36-40,30,36,40),0.5)' : 'rgba(var(--r30-36-40,30,36,40),0.82)'
         };
@@ -2832,7 +2920,7 @@ class Component extends DCLogic {
       })(),
       mine: (() => { const pins = FHL.on ? FHL.pinTitles() : ((s.prefs || {}).pins || []); const pk = (x) => { const i = pins.indexOf(x.f); return i < 0 ? 0 : 10 - i; }; const tog = (f) => () => { const on = pins.indexOf(f) >= 0; if (!on && pins.length >= 3) return toast('закрепить можно до 3 демок'); if (FHL.on) { FHL.pin(f, !on); return toast(on ? 'откреплено' : 'закреплено — встанет наверх'); } const p = { ...s.prefs, pins: on ? pins.filter((x) => x !== f) : pins.concat([f]) }; set({ prefs: p }); FHSAVE({ theme: s.theme, prefs: p }); toast(on ? 'откреплено' : 'закреплено — встанет наверх'); }; return mine.map((m) => { const on = pins.indexOf(m.f) >= 0; return { ...m, pinOn: on, pinTog: tog(m.f), pinCol: on ? OR : 'var(--c97A2AB,#97A2AB)', pinBd: on ? 'rgba(var(--r182-242-122,182,242,122),0.5)' : 'rgba(var(--r255-255-255,255,255,255),0.14)', pinLbl: on ? 'открепить' : 'закрепить' }; }).sort((a, b) => pk(b) - pk(a)); })(), myCount: pad(mine.length), upload: () => set({ upOpen: true, upKind: 'track' }), uploadLabel: '+ залить демку',
       lyrLabel: s.lyrOpen ? 'свернуть' : 'весь текст', lyrH: s.lyrOpen ? 'none' : '78px', toggleLyr: () => set({ lyrOpen: !s.lyrOpen }),
-      createOpen: !!s.createOpen, openCreate: () => set({ createOpen: true }), closeCreate: () => shut('cr', { createOpen: false }), setOpen: !!s.setOpen, openSet: () => set({ setOpen: true }), closeSet: () => shut('set', { setOpen: false }), setCl: cl('set'), thCl: s.theme && s.theme !== 'std' ? ' th-' + s.theme : '', themes: TH.map((t) => ({ ...t, on: s.theme === t.id, led: s.theme === t.id ? t.acc : 'rgb(18,23,26)', pick: () => { set({ theme: t.id }); FHSAVE({ theme: t.id, prefs: s.prefs }); } })), calmCl: (s.prefs || {}).calm ? ' fhcalm' : '', animRows: [['calm', 'меньше анимаций', 'без покачиваний и всплытий — спокойнее и быстрее']].map(prow), noteRows: [['nLike', 'лайки', 'когда лайкают твою демку или пост'], ['nCm', 'комменты на волне', 'когда пишут на твою демку'], ['nBeat', 'новые биты подписок', 'когда битмейкеры, на которых подписан, выкладывают бит'], ['nNew', 'новые демки подписок', 'когда выкладывают те, на кого подписан']].map(prow), tgLink: (s.prefs || {}).tg || '', onTgLink: (e) => { const v = e.target.value.trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, ''); const p = { ...s.prefs, tg: v }; set({ prefs: p }); FHSAVE({ theme: s.theme, prefs: p }); }, meTg: TGU ? '@' + TGU : '', meTgUrl: 'https://t.me/' + TGU, faceFromSet: () => shut('set', { setOpen: false, ob: 2, faceOnly: true }), 
+      createOpen: !!s.createOpen, openCreate: () => set({ createOpen: true }), closeCreate: () => shut('cr', { createOpen: false }), setOpen: !!s.setOpen, openSet: () => set({ setOpen: true }), closeSet: () => shut('set', { setOpen: false }), setCl: cl('set'), thCl: s.theme && s.theme !== 'std' ? ' th-' + s.theme : '', themes: TH.map((t) => ({ ...t, on: s.theme === t.id, led: s.theme === t.id ? t.acc : 'rgb(18,23,26)', pick: () => { set({ theme: t.id }); FHSAVE({ theme: t.id, prefs: s.prefs }); } })), calmCl: (s.prefs || {}).calm ? ' fhcalm' : '', animRows: [['calm', 'меньше анимаций', 'без покачиваний и всплытий — спокойнее и быстрее']].map(prow), noteRows: [['nLike', 'лайки', 'когда лайкают твою демку или пост'], ['nCm', 'комменты на волне', 'когда пишут на твою демку'], ['nBeat', 'новые биты подписок', 'когда битмейкеры, на которых подписан, выкладывают бит'], ['nNew', 'новые демки подписок', 'когда выкладывают те, на кого подписан'], ['nSg', 'сводка саундгудизера', 'когда оценивают твою демку — по каждому критерию'], ['nTrk', 'мясо → трек в чат', 'демка, которой ставишь мясо, приходит в Telegram — слушай в фоне']].map(prow), tgLink: (s.prefs || {}).tg || '', onTgLink: (e) => { const v = e.target.value.trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, ''); const p = { ...s.prefs, tg: v }; set({ prefs: p }); FHSAVE({ theme: s.theme, prefs: p }); }, meTg: TGU ? '@' + TGU : '', meTgUrl: 'https://t.me/' + TGU, faceFromSet: () => shut('set', { setOpen: false, ob: 2, faceOnly: true }), 
       createItems: [
         { icon: '♪', title: 'демка', sub: 'отдай демку на растерзание', bg: 'var(--cB6F27A,#B6F27A)', go: () => set({ createOpen: false, upOpen: true, upKind: 'track' }) },
         { icon: '◉', title: 'бит', sub: 'в витрину битов. в ленту демок не попадёт', bg: 'var(--pCDBEFF,#CDBEFF)', go: () => set({ createOpen: false, beatUp: true, buTitle: '', buBpm: 140, buKey: 'Am', buTerm: 'бесплатно', buGenre: '', buTune: 440 }) },
