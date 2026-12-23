@@ -867,7 +867,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <button onClick="{{beatClose}}" aria-label="закрыть" style="position: absolute; inset: 0; border: 0; background: transparent"></button>
 <div class="sheet flupsheet" style="position: relative; width: 100%; max-height: 94%; box-sizing: border-box; border-radius: 14px 14px 0 0; display: flex; flex-direction: column">
 <div class="flcsh" style="flex: none"><i class="flgrip"></i><span>новый бит</span><span style="flex: 1"></span><button onClick="{{beatClose}}" aria-label="закрыть" class="flcx">✕</button></div>
-<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div class="flscr" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 18px; display: flex; flex-direction: column; gap: 14px">
 <div style="font: 500 13px 'Golos Text', sans-serif; color: var(--c97A2AB,#97A2AB)">уйдёт в витрину битов. в ленту демок не попадёт.</div>
 <div style="display: flex; gap: 8px; align-items: center; height: 48px; flex: none; padding: 0 12px 0 14px; border-radius: 6px; background: var(--c1E2428,#1E2428); box-shadow: inset 0 1px 3px rgba(var(--r0-0-0,0,0,0),0.6), 0 1px rgba(var(--r255-255-255,255,255,255),0.06)"><label for="btn" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">название бита</label><input id="btn" class="flbare" value="{{buTitle}}" onChange="{{onBuTitle}}" placeholder="зимний бит vol.3" autocomplete="off" style="flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; color: var(--cE3E8EC,#E3E8EC); font: 700 16px 'Golos Text', sans-serif"><span style="flex: none; font: 600 13px/1 Handjet, monospace; color: var(--cB6F27A,#B6F27A)">♪ бит_v1.wav</span></div>
 <div class="flwin" style="flex: none; overflow: hidden">
@@ -907,7 +907,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 <button onClick="{{closeSet}}" aria-label="закрыть" style="position: absolute; inset: 0; border: 0; background: transparent"></button>
 <div class="sheet flcsheet" style="position: relative; width: 100%; max-height: 90%; box-sizing: border-box; display: flex; flex-direction: column; background: var(--c2C3338,#2C3338); border-radius: 14px 14px 0 0; overflow: hidden">
 <div class="flcsh"><i class="flgrip"></i><span>настройки</span><span style="flex: 1"></span><button onClick="{{closeSet}}" aria-label="закрыть" class="flcx">×</button></div>
-<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+<div class="flscr" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px">
 <div class="flwin" style="flex: none; overflow: hidden">
 <div class="flwinh"><i class="flled"></i>ТЕМА</div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px 12px"><sc-for list="{{themes}}" as="t" hint-placeholder-count="4"><button class="flk flthb" onClick="{{t.pick}}" aria-pressed="{{t.on}}" aria-label="тема {{t.name}}"><span class="flthsw" style="background: {{t.bg}}"><i style="background: {{t.hd}}"></i><i style="background: {{t.panel}}"></i><b style="background: {{t.acc}}"></b><u style="background: {{t.acc}}"></u></span><span class="flthn"><i class="flled" style="background: {{t.led}}; box-shadow: none"></i>{{t.name}}</span></button></sc-for></div>
@@ -943,7 +943,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 
 <sc-if value="{{upForm}}" hint-placeholder-val="{{true}}">
 <div class="flcsh" style="flex: none"><i class="flgrip"></i><span>{{upTitle}}</span><span style="flex: 1"></span><button onClick="{{closeUp}}" aria-label="закрыть" class="flcx">✕</button></div>
-<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 18px">
+<div class="flscr" style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 18px">
 
 <div style="display: flex; gap: 14px; align-items: stretch">
 <button onClick="{{nextCover}}" aria-label="сменить обложку" style="position: relative; width: 128px; height: 128px; flex: none; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: {{upCoverBg}}; box-shadow: inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.1)">
@@ -1069,7 +1069,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 </sc-if>
 
 <sc-if value="{{obFace}}" hint-placeholder-val="{{false}}">
-<div class="obstep" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 28px">
+<div class="obstep flscr" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 28px">
 <div style="font: 800 28px/1.15 'Exo 2', sans-serif">{{faceTitle}}</div>
 <div style="font: 500 14px/1.4 'Golos Text', sans-serif; color: var(--cAAB4BC,#AAB4BC)">{{faceSub}}</div>
 <div style="margin-top: 8px; position: relative; height: 184px; flex: none; border-radius: 10px; overflow: hidden; background: var(--c2C3338,#2C3338); box-shadow: inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.06)">
@@ -1412,6 +1412,9 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   var app = null, ver = 0;
   var L = { on: !!ID };
   window.FHL = L;
+  (function () { var st = document.createElement('style'); st.textContent = '.flscr > * { flex-shrink: 0; }' +
+      // экран регистрации прокручивается без отступов — внешние рамки выбора у краёв обрезались. даём им 6px воздуха
+      '.obstep { padding-left: 6px; padding-right: 6px; padding-bottom: 6px; margin: 0 -6px -6px; }'; document.head.appendChild(st); })();
 
   // ───────── утилиты ─────────
   function rr() { ver++; if (app) app.setState({ live: ver }); }
@@ -1470,13 +1473,13 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       im.src = u;
     });
   }
-  function pickImage(kind, max, cb) {
-    pick('image/*', function (f) {
-      toast('загружаю фото…');
-      shrink(f, max).then(function (b) { return upload(kind, b, b.type || typeOf(f)); })
-        .then(function (r) { cb(r); rr(); }, fail);
-    });
+  function takeImage(kind, max, f, cb) {
+    if (!/^image\//.test(typeOf(f))) return toast('это не картинка');
+    toast('загружаю фото…');
+    shrink(f, max).then(function (b) { return upload(kind, b, b.type || typeOf(f)); })
+      .then(function (r) { cb(r); rr(); }, fail);
   }
+  function pickImage(kind, max, cb) { pick('image/*', function (f) { takeImage(kind, max, f, cb); }); }
 
   // ───────── хранилище ─────────
   var D = {};          // id → карточка в форме приложения
@@ -1780,32 +1783,107 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     if (!UP.path) return UP.name + ' · грузится ' + Math.round((UP.pct || 0) * 100) + '%';
     return UP.name + ' · ' + mmss(UP.dur || 0);
   };
-  L.pickAudio = function () {
-    pick('audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg', function (f) {
-      if (f.size > 20 * 1048576) return toast('файл больше 20 МБ — сожми в mp3');
-      if (UP.url) URL.revokeObjectURL(UP.url);
-      UP.name = f.name; UP.path = null; UP.err = false; UP.pct = 0; UP.dur = 0; UP.url = URL.createObjectURL(f);
-      var a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = function () { if (isFinite(a.duration)) { UP.dur = Math.round(a.duration); rr(); } }; a.src = UP.url;
-      rr();
-      upload('audio', f, typeOf(f), function (p) { UP.pct = p; rr(); })
-        .then(function (r) { UP.path = r.path; rr(); }, function (e) { UP.err = true; rr(); fail(e); });
-    });
+  var pvAu = null;
+  // настоящая волна файла: пики громкости, в том же масштабе, что рисует холст (8–32)
+  function peaksOf(f) {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC || !f.arrayBuffer) return;
+    var id = UP.url;
+    f.arrayBuffer().then(function (buf) {
+      var ac = new AC();
+      return new Promise(function (res, rej) { ac.decodeAudioData(buf, res, rej); }).then(function (ab) {
+        try { ac.close(); } catch (e) {}
+        var ch = ab.getChannelData(0), n = 48, step = Math.floor(ch.length / n) || 1, out = [], mx = 0;
+        for (var i = 0; i < n; i++) { var s = 0, c = 0; for (var j = i * step; j < (i + 1) * step && j < ch.length; j += 64) { s += ch[j] * ch[j]; c++; } var v = Math.sqrt(s / (c || 1)); out.push(v); if (v > mx) mx = v; }
+        if (UP.url !== id) return;
+        UP.peaks = out.map(function (v) { return Math.round(6 + (mx ? v / mx : 0) * 26); }); rr();
+      });
+    }).catch(function () {});
+  }
+  L.upPeaks = function (n) {
+    var p = UP.peaks; if (!p) return null;
+    var o = []; for (var i = 0; i < n; i++) o.push(p[Math.min(p.length - 1, Math.floor(i / n * p.length))]); return o;
   };
+  L.takeAudio = function (f) {
+    if (!/^audio\/|\.(mp3|m4a|wav|aac|flac|ogg)$/i.test(f.type + ' ' + f.name) && !/\.(mp3|m4a|wav|aac|flac|ogg)$/i.test(f.name)) return toast('это не аудио — нужен mp3, m4a или wav');
+    if (f.size > 20 * 1048576) return toast('файл больше 20 МБ — сожми в mp3');
+    if (UP.url) URL.revokeObjectURL(UP.url);
+    L.pvStop();
+    UP.name = f.name; UP.path = null; UP.err = false; UP.pct = 0; UP.dur = 0; UP.peaks = null; UP.url = URL.createObjectURL(f);
+    // сразу готовим плеер превью: звук стартует без задержки
+    pvAu = new Audio(); pvAu.preload = 'auto';
+    pvAu.onloadedmetadata = function () { if (isFinite(pvAu.duration)) { UP.dur = Math.round(pvAu.duration); rr(); } };
+    pvAu.src = UP.url; try { pvAu.load(); } catch (e) {}
+    peaksOf(f);
+    rr();
+    upload('audio', f, typeOf(f), function (p) { UP.pct = p; rr(); })
+      .then(function (r) { UP.path = r.path; rr(); }, function (e) { UP.err = true; rr(); fail(e); });
+  };
+  L.pickAudio = function () { pick('audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg', L.takeAudio); };
   L.upCov = function () { return UP.cover ? 'url(' + UP.cover.url + ') center/cover' : null; };
   L.pickCover = function () { pickImage('cover', 1080, function (r) { UP.cover = r; }); };
   L.upVid = function () { return !!UP.vpath || !!UP.vbusy; };
   L.upVidUrl = function () { return UP.vurl || ''; };
+  function takeVid(f) {
+    if (!/^video\//.test(typeOf(f))) return toast('это не видео');
+    if (f.size > 20 * 1048576) return toast('видео больше 20 МБ — обрежь до 10–15 секунд');
+    if (UP.vurl) URL.revokeObjectURL(UP.vurl);
+    UP.vbusy = true; UP.vpath = null; UP.vurl = URL.createObjectURL(f); rr(); toast('загружаю видео…');
+    upload('vid', f, typeOf(f)).then(function (r) { UP.vpath = r.path; UP.vbusy = false; rr(); }, function (e) { UP.vbusy = false; UP.vurl = null; rr(); fail(e); });
+  }
   L.toggleVid = function () {
     if (UP.vpath || UP.vbusy) { if (UP.vurl) URL.revokeObjectURL(UP.vurl); UP.vpath = null; UP.vurl = null; UP.vbusy = false; rr(); return; }
-    pick('video/*', function (f) {
-      if (f.size > 20 * 1048576) return toast('видео больше 20 МБ — обрежь до 10–15 секунд');
-      UP.vbusy = true; UP.vurl = URL.createObjectURL(f); rr(); toast('загружаю видео…');
-      upload('vid', f, typeOf(f)).then(function (r) { UP.vpath = r.path; UP.vbusy = false; rr(); }, function (e) { UP.vbusy = false; UP.vurl = null; rr(); fail(e); });
-    });
+    pick('video/*', takeVid);
   };
-  var pvAu = null;
-  L.pvPlay = function (st) { if (!UP.url) return; pvAu = pvAu || new Audio(); if (pvAu.src !== UP.url) pvAu.src = UP.url; try { pvAu.currentTime = st; } catch (e) {} pvAu.play().catch(function () {}); };
+  L.pvPlay = function (st) {
+    if (!UP.url) return toast('сначала выбери файл демки');
+    if (!pvAu) { pvAu = new Audio(); pvAu.preload = 'auto'; }
+    if (pvAu.src !== UP.url) pvAu.src = UP.url;
+    try { pvAu.currentTime = st; } catch (e) {}
+    pvAu.play().catch(function () {});
+  };
+  // позиция внутри окна превью — по реальному звуку, а не по таймеру
+  L.pvTime = function (st) {
+    if (!UP.url || !pvAu || pvAu.ended || pvAu.error) return Infinity;   // нечего играть — превью останавливается
+    return pvAu.paused ? 0 : pvAu.currentTime - st;
+  };
   L.pvStop = function () { if (pvAu) pvAu.pause(); };
+
+  // ───────── перетаскивание файлов (Telegram на компьютере) ─────────
+  function dropZone() {
+    var z = document.getElementById('fh-drop'); if (z) return z;
+    z = document.createElement('div'); z.id = 'fh-drop';
+    z.style.cssText = 'position:fixed;inset:10px;z-index:9999;border:2px dashed #B6F27A;border-radius:18px;background:rgba(30,36,40,.82);display:none;place-items:center;pointer-events:none;font:800 18px "Golos Text",sans-serif;color:#F4F7F9;text-align:center;padding:20px';
+    document.body.appendChild(z); return z;
+  }
+  function dropHint() {
+    var s = app && app.state || {};
+    if (s.upOpen) return 'отпусти — демка, обложка или видео';
+    if (document.querySelector('[aria-label="загрузить свой баннер"]')) return 'отпусти на баннер или на аватарку';
+    return 'отпусти — зальём демку';
+  }
+  function hasFiles(e) { var t = e.dataTransfer && e.dataTransfer.types; return t && Array.prototype.indexOf.call(t, 'Files') >= 0; }
+  var dragN = 0;
+  document.addEventListener('dragenter', function (e) { if (!L.on || !hasFiles(e) || !L.me || !L.me.registered && !document.querySelector('[aria-label="загрузить свой баннер"]')) return; e.preventDefault(); dragN++; var z = dropZone(); z.textContent = dropHint(); z.style.display = 'grid'; });
+  document.addEventListener('dragover', function (e) { if (L.on && hasFiles(e)) e.preventDefault(); });
+  document.addEventListener('dragleave', function () { if (--dragN <= 0) { dragN = 0; dropZone().style.display = 'none'; } });
+  document.addEventListener('drop', function (e) {
+    if (!L.on || !hasFiles(e)) return;
+    e.preventDefault(); dragN = 0; dropZone().style.display = 'none';
+    var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (!f || !app) return;
+    var t = typeOf(f), s = app.state || {};
+    var bnSpot = document.querySelector('[aria-label="загрузить свой баннер"]');
+    if (bnSpot) {
+      if (!/^image\//.test(t)) return toast('сюда — только фото');
+      var el = document.elementFromPoint(e.clientX, e.clientY), onBn = el && el.closest && el.closest('[aria-label^="баннер"],[aria-label="загрузить свой баннер"]');
+      if (onBn) return takeImage('bn', 1280, f, function (r) { L.bn = { path: r.path, url: r.url }; app.setState({ obBn: 3, obBnUp: true }); });
+      return takeImage('av', 512, f, function (r) { L.av = { path: r.path, url: r.url }; app.setState({ obAv: 'up', obAvK: (app.state.obAvK || 0) + 1 }); });
+    }
+    if (!L.me || !L.me.registered) return;
+    if (/^image\//.test(t)) { if (!s.upOpen) app.setState({ upOpen: true, upKind: 'track' }); return takeImage('cover', 1080, f, function (r) { UP.cover = r; }); }
+    if (/^video\//.test(t)) { if (!s.upOpen) app.setState({ upOpen: true, upKind: 'track' }); return takeVid(f); }
+    if (!s.upOpen) app.setState({ upOpen: true, upKind: 'track' });
+    L.takeAudio(f);
+  });
   L.sendUp = function (a, up, s, cov) {
     if (UP.vbusy) return toast('видео ещё грузится — секунду');
     if (busy.send) return; busy.send = 1;
@@ -2144,20 +2222,22 @@ class Component extends DCLogic {
           sgBtn: mine ? 'твоя ' + fx(mine) : 'отсаундгудизить', sgBtnBg: mine ? 'rgba(' + c[1] + ',0.14)' : 'rgba(var(--r255-255-255,255,255,255),0.09)', sgBtnCol: mine ? c[0] : 'var(--cE3E8EC,#E3E8EC)', sgRate: () => set({ rateOpen: true, rateM: 0, rateFor: ot.id }),
           otFitBg: ft ? 'var(--c4A545C,#4A545C)' : 'var(--cF0A04B,#F0A04B)', otFitCol: ft ? 'var(--cAAB4BC,#AAB4BC)' : '#2A1408', otFitLabel: /^my/.test(ot.id) ? '↑ залить новую версию' : ft ? 'фит предложен · ждём ответ' : 'позвать на фит' }; })(),
       ...(() => { const dur = FHL.on ? FHL.upDur() : 134, len = Math.min(30, dur), st = Math.min(dur - len, s.pv == null ? 42 : s.pv), pos = s.pvPos || 0, play = !!s.pvPlay;
-        const B = H.concat(H.slice(0, 12).reverse()), m = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+        const B = (FHL.on && FHL.upPeaks(H.length + 12)) || H.concat(H.slice(0, 12).reverse()), m = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
         const stopPv = () => { if (this._pvI) { clearInterval(this._pvI); this._pvI = null; } if (FHL.on) FHL.pvStop(); };
         this._stopPv = stopPv;
+        const startPv = (st0) => { stopPv(); set({ pvPlay: true, pvPos: 0 }); if (FHL.on) FHL.pvPlay(st0);
+          this._pvI = setInterval(() => { const p = FHL.on ? FHL.pvTime(st0) : (this.state.pvPos || 0) + 0.25; if (p >= len) { stopPv(); this.setState({ pvPlay: false, pvPos: 0 }); } else this.setState({ pvPos: Math.max(0, p) }); }, FHL.on ? 100 : 250); };
         return { pvRange: play ? m(st + pos) + ' / ' + m(st + len) : m(st) + '–' + m(st + len), pvLeft: (st / dur * 100).toFixed(1) + '%', pvWidth: (len / dur * 100).toFixed(1) + '%',
           pvHead: ((st + pos) / dur * 100).toFixed(2) + '%', pvMarks: [{ t: '0:00' }, { t: m(Math.round(dur / 2)) }, { t: m(dur) }], pvHookPop: s.pvHookK ? (s.pvHookK % 2 ? 'pop' : 'pop2') : '', pvHookNote: s.pvHookK ? 'окно на самом плотном месте. подвинь, если не то' : 'или доверь Edison — найдёт самый плотный кусок',
-          pvHook: () => { const n = B.length, w = Math.max(1, Math.round(len / dur * n)); let best = 0, bs = -1; for (let i = 0; i + w <= n; i++) { let sum = 0; for (let j = i; j < i + w; j++) sum += B[j]; if (sum > bs) { bs = sum; best = i; } } if (this._stopPv) this._stopPv(); set({ pv: Math.max(0, Math.min(dur - len, Math.round(best / n * dur))), pvPlay: false, pvPos: 0, pvHookK: (s.pvHookK || 0) + 1 }); }, pvHeadOp: play ? '1' : '0',
+          pvHook: () => { const n = B.length, w = Math.max(1, Math.round(len / dur * n)); let best = 0, bs = -1; for (let i = 0; i + w <= n; i++) { let sum = 0; for (let j = i; j < i + w; j++) sum += B[j]; if (sum > bs) { bs = sum; best = i; } } if (this._stopPv) this._stopPv(); set({ pv: Math.max(0, Math.min(dur - len, Math.round(best / n * dur))), pvPlay: false, pvPos: 0, pvHookK: (s.pvHookK || 0) + 1 }); setTimeout(() => startPv(this.state.pv), 0); }, pvHeadOp: play ? '1' : '0',
           pvIcon: play ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4l13 8-13 8z', pvPlayLabel: play ? 'пауза превью' : 'послушать превью',
           pvBars: B.map((h, k) => { const t = (k + 0.5) / B.length * dur, inW = t >= st && t <= st + len; return { h: Math.max(4, Math.round(h * 1.15)), bg: inW ? (play && t <= st + pos ? 'var(--cE3E8EC,#E3E8EC)' : OR) : 'var(--c56616A,#56616A)' }; }),
           pvToggle: () => { if (this._pvI) { stopPv(); set({ pvPlay: false }); return; }
-            set({ pvPlay: true, pvPos: 0 }); if (FHL.on) FHL.pvPlay(st);
+            startPv(st); return;
             this._pvI = setInterval(() => { const p = (this.state.pvPos || 0) + 0.25; if (p >= len) { stopPv(); this.setState({ pvPlay: false, pvPos: 0 }); } else this.setState({ pvPos: p }); }, 250); },
           pvDown: (e) => { const r = e.currentTarget.getBoundingClientRect(); this._pvd = { x: e.clientX, w: r.width, l: r.left, st: st, moved: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} },
-          pvMove: (e) => { const d = this._pvd; if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 3) d.moved = true; if (d.moved) set({ pv: Math.max(0, Math.min(dur - len, Math.round(d.st + dx / d.w * dur))), pvPos: 0 }); },
-          pvUp: (e) => { const d = this._pvd; this._pvd = null; if (d && !d.moved) { const f = Math.max(0, Math.min(1, (e.clientX - d.l) / d.w)); set({ pv: Math.max(0, Math.min(dur - len, Math.round(f * dur - len / 2))), pvPos: 0 }); } } }; })(),
+          pvMove: (e) => { const d = this._pvd; if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 3) d.moved = true; if (d.moved && this._pvI) stopPv(); if (d.moved) set({ pvPlay: false, pv: Math.max(0, Math.min(dur - len, Math.round(d.st + dx / d.w * dur))), pvPos: 0 }); },
+          pvUp: (e) => { const d = this._pvd; this._pvd = null; if (d) setTimeout(() => startPv(this.state.pv == null ? st : this.state.pv), 0); if (d && !d.moved) { const f = Math.max(0, Math.min(1, (e.clientX - d.l) / d.w)); set({ pv: Math.max(0, Math.min(dur - len, Math.round(f * dur - len / 2))), pvPos: 0 }); } } }; })(),
       ...(() => { if (!this._t0) this._t0 = Date.now(); const n = FHL.on ? FHL.myPlays() : 1640 + Math.floor((Date.now() - this._t0) / 3500), str = String(n).padStart(6, '0');
         return { myPlaysCol: GC(n, 5000), myMP: MTR(GK(n, 5000)), myPlaysGlow: GG(n, 5000), myPlaysFx: (() => { const g = GG(n, 5000); return g === 'none' ? 'none' : 'drop-shadow(' + g + ')'; })(), playsLabel: n + ' прослушиваний', playsDigits: str.split('').map((c, k) => ({ y: (-19 * +c) + 'px', dur: (0.9 + k * 0.15).toFixed(2) + 's' })) }; })(),
       ...(() => { const pr = s.sw ? 1 : Math.min(1, Math.abs(s.dx || 0) / 120), dx = s.dx || 0;
