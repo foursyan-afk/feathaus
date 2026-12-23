@@ -1441,7 +1441,13 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   }
   var EXT = { mp3: 'audio/mpeg', m4a: 'audio/x-m4a', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', flac: 'audio/flac', webm: 'audio/webm', mp4: 'video/mp4', mov: 'video/quicktime', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
   function typeOf(f) { if (f.type) return f.type; var e = (/\.(\w+)$/.exec(f.name || '') || [])[1]; return EXT[(e || '').toLowerCase()] || 'application/octet-stream'; }
+  var upN = 0;   // сколько файлов сейчас грузится — пока >0, Telegram переспросит перед закрытием
+  function upBusy(d) { upN = Math.max(0, upN + d); if (window.FHMOB) FHMOB.busy(upN > 0); }
   function upload(kind, blob, type, onp) {
+    upBusy(1);
+    return upload0(kind, blob, type, onp).then(function (r) { upBusy(-1); return r; }, function (e) { upBusy(-1); throw e; });
+  }
+  function upload0(kind, blob, type, onp) {
     return new Promise(function (res, rej) {
       var x = new XMLHttpRequest();
       x.open('POST', API + '?a=upload');
@@ -1510,6 +1516,15 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   L.boot = function (a) {
     app = a;
     if (!L.on) return;
+    // в бете студии и постов нет: любой переход туда остаётся в демках
+    if (!a._fhBeta) {
+      a._fhBeta = true;
+      var set0 = a.setState.bind(a);
+      a.setState = function (p) {
+        if (p && (p.mode === 'studio' || p.mode === 'posts')) { p = Object.assign({}, p, { mode: 'tracks' }); setTimeout(function () { toast('студия и посты откроются после беты'); }, 0); }
+        return set0(p);
+      };
+    }
     var q = /[?&]tab=fits/.test(location.search);
     api('boot').then(function (d) {
       L.bot = d.bot || '';
@@ -1520,7 +1535,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       L.chartData = d.chart || L.chartData; (L.chartData.list || []).forEach(card);
       L.fitsData = d.fits || L.fitsData; L.act = d.activity || []; L.myTasteData = d.taste;
       syncInv();
-      var st = { ob: null, faceOnly: false, di: 0 };
+      var st = { ob: null, faceOnly: false, di: 0, mode: 'tracks' };
       if (q) { st.tab = 'chats'; st.sub = 'fits'; }
       var u = /^u_(.+)$/.exec((W && W.initDataUnsafe && W.initDataUnsafe.start_param) || '');
       if (u) st.artist = decodeURIComponent(u[1]);
@@ -1911,6 +1926,161 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   L.shareLast = function () { if (L.last) L.share(L.last.id, L.last.title); };
 })();
 
+/* feathaus · привычки телефона:
+   — окно (лист снизу) и страницу демки/артиста закрывает свайп вниз;
+   — свайп от левого края = «назад»;
+   — поле ввода не прячется под клавиатурой;
+   — пока грузится файл, Telegram переспросит перед закрытием;
+   — отступ под полоской «домой» на айфоне, без лишних выделений, лупы и «резинки». */
+(function () {
+  'use strict';
+  var W = window.Telegram && window.Telegram.WebApp;
+
+  // ───────── стили ─────────
+  var css = [
+    // нижняя панель и листы не залезают под полоску «домой» на айфоне
+    '.fhroot > div[style*="repeat(5, minmax(0, 1fr))"] { padding-bottom: max(18px, calc(env(safe-area-inset-bottom) + 6px), calc(var(--tg-safe-area-inset-bottom, 0px) + 6px)) !important; }',
+    '.sheet .flscr, .flcsheet { padding-bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px), calc(var(--tg-safe-area-inset-bottom, 0px) + 10px)) !important; }',
+    // прокрутка внутри окон не тянет за собой весь экран
+    '.flscr, .sheet, .pageup, .pageup * { overscroll-behavior: contain; }',
+    // долгое нажатие не вызывает лупу/меню «сохранить картинку», текст интерфейса не выделяется
+    '#app { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }',
+    '#app input, #app textarea, #app [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }',
+    // мгновенный тап, без задержки двойного касания
+    '#app button, #app [role="button"], #app a { touch-action: manipulation; }',
+    // «ручка» сверху у листов — видно, что их можно стянуть вниз
+    '.sheet { position: relative; }',
+    '.sheet::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(255,255,255,.22); z-index: 5; pointer-events: none; }',
+    '.fh-drag, .fh-drag * { transition: none !important; }'
+  ].join('\n');
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  function haptic(k) { try { if (W && W.HapticFeedback) W.HapticFeedback.impactOccurred(k || 'light'); } catch (e) {} }
+  function visible(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
+
+  // как закрыть окно: подложка-кнопка «закрыть» или видимая «закрыть»/«назад» внутри
+  function closerOf(panel) {
+    var host = panel.classList.contains('sheet') ? panel.parentElement : panel;
+    for (var i = 0; i < host.children.length; i++) {
+      var c = host.children[i];
+      if (c.tagName === 'BUTTON' && /^(закрыть|назад)$/.test(c.getAttribute('aria-label') || '')) return c;
+    }
+    var bs = panel.querySelectorAll('button[aria-label="закрыть"],button[aria-label="назад"]');
+    for (var j = 0; j < bs.length; j++) if (visible(bs[j])) return bs[j];
+    return null;
+  }
+
+  // что под пальцем само ловит перетаскивание (ползунки, ручки, волна, свайп-карточка, поля)
+  function ownsDrag(t, panel) {
+    for (var e = t; e && e !== panel; e = e.parentElement) {
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || e.isContentEditable) return true;
+      if (e.getAttribute && (e.getAttribute('role') === 'slider')) return true;
+      var ta = getComputedStyle(e).touchAction;
+      if (ta === 'none' || ta === 'pan-x') return true;
+    }
+    return false;
+  }
+  // есть ли между пальцем и окном прокрутка, которую ещё можно крутить вверх
+  function scrolledAbove(t, panel) {
+    for (var e = t; e && e !== panel.parentElement; e = e.parentElement) {
+      if (e.scrollTop > 0) { var oy = getComputedStyle(e).overflowY; if (oy === 'auto' || oy === 'scroll') return true; }
+    }
+    return false;
+  }
+  function topPanel(t) {
+    var p = t.closest && t.closest('.sheet, .pageup');
+    return p;
+  }
+
+  var G = null;   // текущий жест
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { G = null; return; }
+    var t = e.target, x = e.touches[0].clientX, y = e.touches[0].clientY;
+    // свайп от левого края — «назад»
+    if (x < 22 && typeof FH !== 'undefined' && FH.root) { G = { kind: 'edge', x0: x, y0: y, t0: Date.now() }; return; }
+    var p = topPanel(t); if (!p || !closerOf(p)) { G = null; return; }
+    var pr = p.getBoundingClientRect(), head = y - pr.top < 64;
+    if (!head && (ownsDrag(t, p) || scrolledAbove(t, p))) { G = null; return; }
+    if (head && ownsDrag(t, p) && /^(INPUT|TEXTAREA)$/.test(t.tagName)) { G = null; return; }
+    G = { kind: 'panel', p: p, bg: p.classList.contains('sheet') ? p.parentElement : null, x0: x, y0: y, t0: Date.now(), on: false, dy: 0 };
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (!G) return;
+    var x = e.touches[0].clientX, y = e.touches[0].clientY, dx = x - G.x0, dy = y - G.y0;
+    if (G.kind === 'edge') { if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) G = null; return; }
+    if (!G.on) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { G = null; return; }   // это горизонтальный жест — не наш
+      if (dy < -6) { G = null; return; }                                            // тянут вверх — это прокрутка
+      if (dy < 10) return;
+      G.on = true; G.base = dy; G.p.classList.add('fh-drag'); G.p.style.animation = 'none';
+    }
+    e.preventDefault();
+    G.dy = Math.max(0, dy - G.base);
+    G.p.style.transform = 'translateY(' + G.dy + 'px)';
+    if (G.bg) G.bg.style.opacity = String(Math.max(0.35, 1 - G.dy / (G.p.offsetHeight * 1.4)));
+  }, { passive: false });
+
+  function end(e) {
+    var g = G; G = null; if (!g) return;
+    var pt = (e.changedTouches && e.changedTouches[0]) || {}, dt = Math.max(1, Date.now() - g.t0);
+    if (g.kind === 'edge') {
+      var dx = (pt.clientX || 0) - g.x0;
+      if (dx > 70 || (dx > 40 && dx / dt > 0.5)) {
+        var b = null, bs = FH.root.querySelectorAll('button[aria-label="назад"],button[aria-label="закрыть"]');
+        for (var i = bs.length - 1; i >= 0; i--) if (visible(bs[i])) { b = bs[i]; break; }
+        if (b) { haptic('light'); b.click(); }
+      }
+      return;
+    }
+    if (!g.on) return;
+    var p = g.p, h = p.offsetHeight, v = g.dy / dt;
+    p.classList.remove('fh-drag');
+    if (g.dy > Math.min(160, h * 0.28) || (g.dy > 40 && v > 0.55)) {
+      haptic('light');
+      p.style.transition = 'transform .2s ease-in';
+      p.style.transform = 'translateY(' + (h + 40) + 'px)';
+      if (g.bg) { g.bg.style.transition = 'opacity .2s ease'; g.bg.style.opacity = '0'; }
+      var c = closerOf(p);
+      setTimeout(function () { if (c) c.click(); }, 170);
+    } else {
+      p.style.transition = 'transform .22s cubic-bezier(.2,.9,.25,1)';
+      p.style.transform = '';
+      if (g.bg) { g.bg.style.transition = 'opacity .22s ease'; g.bg.style.opacity = ''; }
+      setTimeout(function () { p.style.transition = ''; if (g.bg) g.bg.style.transition = ''; }, 240);
+    }
+  }
+  document.addEventListener('touchend', end, { passive: true });
+  document.addEventListener('touchcancel', function () {
+    var g = G; G = null;
+    if (g && g.on) { g.p.classList.remove('fh-drag'); g.p.style.transform = ''; if (g.bg) g.bg.style.opacity = ''; }
+  }, { passive: true });
+
+  // ───────── клавиатура: поле ввода всегда видно ─────────
+  document.addEventListener('focusin', function (e) {
+    var t = e.target; if (!/^(INPUT|TEXTAREA)$/.test(t.tagName) || t.type === 'file') return;
+    setTimeout(function () { try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (er) {} }, 320);
+  });
+  if (W && W.onEvent) W.onEvent('viewportChanged', function () {
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) try { a.scrollIntoView({ block: 'center' }); } catch (er) {}
+  });
+  // кнопка «Отправить/Готово» на клавиатуре: в поле коммента — отправляет, в остальных — убирает клавиатуру
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (e.key !== 'Enter' || t.tagName !== 'INPUT' || e.defaultPrevented || e.isComposing) return;
+    var send = null;
+    for (var p = t.parentElement, i = 0; p && i < 3 && !send; p = p.parentElement, i++) send = p.querySelector('button[aria-label^="отправить"]');
+    if (send && visible(send)) { e.preventDefault(); setTimeout(function () { send.click(); }, 30); return; }
+    setTimeout(function () { if (document.activeElement === t) t.blur(); }, 0);
+  });
+
+  // ───────── не потерять загрузку ─────────
+  window.FHMOB = {
+    busy: function (on) { try { if (!W) return; if (on) W.enableClosingConfirmation(); else W.disableClosingConfirmation(); } catch (e) {} }
+  };
+})();
+
 </script>
 <script>
 
@@ -2123,7 +2293,7 @@ class Component extends DCLogic {
     const tc = (t) => (s.tab === t ? OR : MU);
     const mt = pill(s.mode === 'tracks'), mp = pill(s.mode === 'posts'), sc = pill(s.sub === 'chats'), si = pill(s.sub === 'inv');
     const invLeft = INV.filter((v) => !s.inv[v.id]).length;
-    return { liveHide: FHL.on ? 'display: none; ' : '', chartEmpty: FHL.on && FHL.chartEmpty(), chartEmptyText: FHL.on ? FHL.chartEmptyText() : '', pickAudio: () => { if (FHL.on) FHL.pickAudio(); }, upVidUrl: FHL.on ? FHL.upVidUrl() : '',
+    return { liveHide: FHL.on ? 'display: none !important; ' : '', chartEmpty: FHL.on && FHL.chartEmpty(), chartEmptyText: FHL.on ? FHL.chartEmptyText() : '', pickAudio: () => { if (FHL.on) FHL.pickAudio(); }, upVidUrl: FHL.on ? FHL.upVidUrl() : '',
       onFeed: s.tab === 'feed', onChart: s.tab === 'chart', onChats: s.tab === 'chats', onMe: s.tab === 'me',
       goFeed: () => set({ tab: 'feed', bell: false }), goChart: () => set({ tab: 'chart', bell: false }), goChats: () => set({ tab: 'chats', bell: false }), goMe: () => set({ tab: 'me', bell: false }),
       cFeed: tc('feed'), cChart: tc('chart'), cChats: tc('chats'), cMe: tc('me'),
@@ -2418,7 +2588,7 @@ class Component extends DCLogic {
           obBns: BN.map((b, k) => { const upl = k === 3, has = !!s.obBnUp; return { name: upl ? 'загрузить свой баннер' : 'баннер ' + b[0].toLowerCase(), tag: upl ? (has ? 'СВОЁ' : '+ СВОЁ') : b[0], bg: upl && !has ? 'transparent' : b[1], bd: upl && !has ? '1px dashed rgba(var(--r255-255-255,255,255,255),0.24)' : '0', on: k === bi ? 'true' : 'false', ring: k === bi ? ringOn : 'inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.1)', pick: () => { if (upl && FHL.on) return FHL.pickBn(() => this.setState({ obBn: 3, obBnUp: true })); if (upl) { set({ obBn: 3, obBnUp: true }); toast('откроем галерею — выбери фото, обрежем под баннер'); } else set({ obBn: k }); } }; }),
           obAvs: ['tg', 'none', 'up'].map((k) => { const on = k === am; return { name: AVM[k][0], label: { tg: 'из TG', none: 'без', up: '↑ загрузить' }[k], bg: AVM[k][1], ini: k === 'none' ? (nk || 'я')[0].toUpperCase() : '', on: on ? 'true' : 'false', ring: on ? ringOn : 'inset 0 0 0 1px rgba(var(--r255-255-255,255,255,255),0.1)', col: on ? 'var(--cF4F7F9,#F4F7F9)' : 'var(--cAAB4BC,#AAB4BC)', pick: () => { if (k === 'up' && FHL.on) return FHL.pickAv(() => this.setState({ obAv: 'up', obAvK: (this.state.obAvK || 0) + 1 })); set({ obAv: k, obAvK: (s.obAvK || 0) + 1, meAv: AVM[k][1] }); if (k === 'up') toast('откроем галерею — выбери фото, обрежем в круг'); } }; }),
           obFaceBtn: s.faceOnly ? 'сохранить' : 'дальше', faceOnly: !!s.faceOnly, faceTitle: s.faceOnly ? 'профиль' : 'ава', faceSub: s.faceOnly ? 'ник, баннер и ава. так тебя увидят' : 'баннер и аватарка. так тебя увидят в профиле', obCount: s.faceOnly ? '' : '0' + Math.min(ob, 4) + '/04', obUpload: () => FHL.on ? FHL.pickAv(() => this.setState({ obAv: 'up', obAvK: (this.state.obAvK || 0) + 1 })) : toast('откроем галерею телефона — выбери фото, обрежем в круг'),
-          meBnBg: BN[bi][1], meBnVid: false, meAvBg: avBg, meIni: avIni, meRoleLine: roleLine, meIsBeat: s.obRole === 'beat', meIsMix: s.obRole === 'mix', meMixGo: () => set({ tab: 'feed', mode: 'studio', stSeg: 'mix' }), meBeats: (s.myBeats || []).map((b) => ({ ...b, open: () => set({ tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все', now: b.id, tick: 0 }) })), meBeatsEmpty: !(s.myBeats || []).length, ...(() => { const RA = FHL.on ? [] : Object.values(s.ratedAx || {}), base = FHL.on ? FHL.myTaste() : [7.0, 8.2, 6.4, 8.8], n = FHL.on ? FHL.myTasteN() : RA.length; const v = FHL.on ? base : base.map((b, i) => (b * 3 + RA.reduce((a, r) => a + r[i], 0)) / (3 + n)); const e = eqOf(v); return { meEqLine: e.line, meEqFill: e.fill, meEqPts: e.pts, meEqNote: FHL.on && !n ? 'оцени пару демок — тут появится твой вкус' : FHL.on ? e.note + ' · по ' + n + ' оценкам' : n ? e.note + ' · из ' + n + ' оценок' : e.note + ' · уточнится по твоим оценкам' }; })(),
+          meBnBg: BN[bi][1], meBnVid: false, meAvBg: avBg, meIni: avIni, meRoleLine: roleLine, meIsBeat: !FHL.on && s.obRole === 'beat', meIsMix: !FHL.on && s.obRole === 'mix', meMixGo: () => set({ tab: 'feed', mode: 'studio', stSeg: 'mix' }), meBeats: (s.myBeats || []).map((b) => ({ ...b, open: () => set({ tab: 'feed', mode: 'studio', stSeg: 'beats', beatTag: 'все', now: b.id, tick: 0 }) })), meBeatsEmpty: !(s.myBeats || []).length, ...(() => { const RA = FHL.on ? [] : Object.values(s.ratedAx || {}), base = FHL.on ? FHL.myTaste() : [7.0, 8.2, 6.4, 8.8], n = FHL.on ? FHL.myTasteN() : RA.length; const v = FHL.on ? base : base.map((b, i) => (b * 3 + RA.reduce((a, r) => a + r[i], 0)) / (3 + n)); const e = eqOf(v); return { meEqLine: e.line, meEqFill: e.fill, meEqPts: e.pts, meEqNote: FHL.on && !n ? 'оцени пару демок — тут появится твой вкус' : FHL.on ? e.note + ' · по ' + n + ' оценкам' : n ? e.note + ' · из ' + n + ' оценок' : e.note + ' · уточнится по твоим оценкам' }; })(),
           editFace: () => set({ ob: 2, faceOnly: true }),
           obBars: [1, 2, 3, 4].map((n) => ({ bg: s.faceOnly ? 'transparent' : n <= ob ? 'var(--cB6F27A,#B6F27A)' : 'var(--c4A545C,#4A545C)' })), 
           obStart: () => set({ ob: 1 }), obBack: () => set(s.faceOnly ? { ob: null, faceOnly: false } : { ob: Math.max(0, ob - 1) }),
