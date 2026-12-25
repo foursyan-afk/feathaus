@@ -1433,7 +1433,8 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
 })();
 
 /* feathaus · живые данные. Включается только внутри Telegram (есть initData).
-   В обычном браузере FHL.on = false — приложение показывает примерные данные, как на холсте. */
+   Вне Telegram приложение закрыто экраном «открой в Telegram». Примеры (вымышленные ники и демки) —
+   только в явном мок-режиме: адрес ?dev=1 вне Telegram, с плашкой «мок-режим». В Telegram примеров нет никогда. */
 (function () {
   'use strict';
   var W = window.Telegram && window.Telegram.WebApp;
@@ -1445,7 +1446,14 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   window.FHL = L;
   (function () { var st = document.createElement('style'); st.textContent = '.flscr > * { flex-shrink: 0; }' +
       // экран регистрации прокручивается без отступов — внешние рамки выбора у краёв обрезались. даём им 6px воздуха
-      '.obstep { padding-left: 6px; padding-right: 6px; padding-bottom: 6px; margin: 0 -6px -6px; }'; document.head.appendChild(st); })();
+      '.obstep { padding-left: 6px; padding-right: 6px; padding-bottom: 6px; margin: 0 -6px -6px; }' +
+      // экран поверх приложения: «подключаюсь…», «нет связи · ещё раз», «открой в Telegram»
+      '.fh-gate { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; background: var(--c1E2428,#1E2428); color: var(--cE3E8EC,#E3E8EC); text-align: center; }' +
+      '.fh-gate-t { font: 800 22px/1.2 \'Exo 2\', sans-serif; letter-spacing: -0.2px; }' +
+      '.fh-gate-s { max-width: 300px; font: 500 15px/1.45 \'Exo 2\', sans-serif; color: var(--cAAB4BC,#AAB4BC); }' +
+      '.fh-gate-b { margin-top: 8px; min-height: 44px; min-width: 160px; padding: 0 22px; border: 0; border-radius: 22px; background: var(--cB6F27A,#B6F27A); color: var(--c1E2428,#1E2428); font: 700 15px/1 \'Exo 2\', sans-serif; cursor: pointer; }' +
+      '.fh-mock { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 50%; transform: translateX(-50%); z-index: 2147483001; pointer-events: none; padding: 5px 10px; border-radius: 10px; background: var(--pFFCF99,#FFCF99); color: var(--c1E2428,#1E2428); font: 800 11px/1 \'Exo 2\', sans-serif; letter-spacing: 0.08em; }';
+    document.head.appendChild(st); })();
 
   // ───────── утилиты ─────────
   function rr() { ver++; if (app) app.setState({ live: ver }); }
@@ -1555,13 +1563,33 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
   }
   function isMine(t) { return L.me && t.ownerNick && t.ownerNick === L.me.nick; }
 
+  // ───────── экран поверх приложения ─────────
+  // пока сервер не ответил или не отвечает, приложение закрыто: ни чужих, ни примерных данных под ним не видно
+  var gateEl = null;
+  function gate(kind, e) {
+    if (!kind) { if (gateEl) { gateEl.remove(); gateEl = null; } return; }
+    if (!gateEl) { gateEl = document.createElement('div'); gateEl.className = 'fh-gate'; gateEl.setAttribute('role', 'status'); gateEl.setAttribute('aria-live', 'polite'); document.body.appendChild(gateEl); }
+    gateEl.textContent = '';
+    var add = function (cls, txt, tag) { var x = document.createElement(tag || 'div'); x.className = cls; x.textContent = txt; gateEl.appendChild(x); return x; };
+    if (kind === 'load') { add('fh-gate-t', 'feathaus'); add('fh-gate-s', 'подключаюсь…'); return; }
+    var msg = e && e.message ? String(e.message) : '';
+    var off = navigator.onLine === false || /failed to fetch|networkerror|load failed|network/i.test(msg);
+    add('fh-gate-t', off ? 'нет связи' : 'сервер не ответил');
+    add('fh-gate-s', off ? 'проверь интернет и попробуй ещё раз' : (msg && msg !== 'ошибка' ? msg + '. ' : '') + 'попробуй ещё раз через минуту');
+    var b = add('fh-gate-b', 'ещё раз', 'button'); b.type = 'button';
+    b.onclick = function () { L.boot(app); };
+  }
+  L.gate = gate;
+
   // ───────── старт ─────────
   L.boot = function (a) {
     app = a;
     if (!L.on) return;
     var q = /[?&]tab=fits/.test(location.search);
+    gate('load');
     api('boot').then(function (d) {
       L.bot = d.bot || '';
+      gate(null);
       applyMe(d.me);
       if (!d.me.registered) { if (app.state.ob === null || app.state.ob === undefined) app.setState({ ob: 0 }); return; }
       L.feed = (d.feed || []).map(card); L.mine = (d.mine || []).map(card); (d.library || []).forEach(card);
@@ -1577,7 +1605,7 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       if (u) st.artist = decodeURIComponent(u[1]);
       app.setState(st); rr();
       try { localStorage.setItem('fh.reg', '1'); } catch (e) {}
-    }).catch(function (e) { toast('не достучался до сервера: ' + e.message); });
+    }).catch(function (e) { gate('fail', e); });
   };
   function applyMe(m) {
     L.me = m; if (!m || !m.registered) return;
@@ -1780,7 +1808,8 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
     }
   };
   L.like = function (id, on) {
-    id = strip(id); if (!D[id]) return;
+    var raw = id; id = strip(id); if (!D[id]) return;
+    if (on && isMine(D[id])) { toast('своей демке мясо не ставят'); setTimeout(function () { var lk = Object.assign({}, app.state.liked || {}); lk[raw] = false; app.setState({ liked: lk }); }, 0); return; }
     (on ? api('react', { id: id, kind: 'fire' }) : api('unreact', { id: id })).catch(fail);
     D[id].myFire = on;
     if (on) { if (L.libIds.indexOf(id) < 0) L.libIds.unshift(id); } else L.libIds = L.libIds.filter(function (x) { return x !== id; });
@@ -2118,7 +2147,11 @@ html,body{height:100%;margin:0;background:#1E2428;overscroll-behavior:none;-webk
       .then(function () { PP = null; a.setState({ draft: '' }); return refreshPosts(); })
       .catch(fail).then(function () { delete busy.post; });
   };
-  L.postLike = function (id, on) { api('post_like', { id: id, on: on }).catch(fail); };
+  L.postLike = function (id, on) {
+    var p = PO.filter(function (x) { return x.id === id; })[0];
+    if (p && p.mine) { toast('свой пост не лайкают'); setTimeout(function () { var pl = Object.assign({}, app.state.plikes || {}); pl[id] = false; app.setState({ plikes: pl }); }, 0); return; }
+    api('post_like', { id: id, on: on }).catch(fail);
+  };
 
   // комменты к постам: грузятся, когда открываешь ветку
   var PCM = {};
@@ -2455,7 +2488,7 @@ class Component extends DCLogic {
     const dCms = cmFor(dk0);
     const dBub = (dOn || dCur > 0) ? dCms.filter((c) => dCur >= c.sec && dCur < c.sec + 4).slice(-1)[0] : null;
     const toast = (t) => { set({ toast: t }); setTimeout(() => set({ toast: null }), 2600); }; this._toast = toast;
-    const aNick = s.artist || 'kosmo';
+    const aNick = s.artist || (FHL.on ? '' : 'kosmo');
     const aTracks = tracks.filter((x) => x.who.indexOf(aNick) >= 0);
     const ot = tracks.concat(xtracks).find((x) => x.id === s.ot) || (FHL.on ? mk(FHL.blank) : tracks[0]);
     if (FHL.on) FHL.need(s, dk0);
@@ -2721,7 +2754,7 @@ class Component extends DCLogic {
         const vals = own.map((x) => sgOf(x.id)).filter((v) => v !== null);
         const avg = vals.length ? Math.round(vals.reduce((p, v) => p + v, 0) / vals.length * 10) / 10 : null;
         const oldN = FHL.on ? 0 : ({ kosmo: 31, lilvesna: 18, yung_lena: 9, nik_808: 0, sasha: 22, gl1tch: 14, mrak: 27, dew: 56 })[aNick] || 0;
-        const fol = FHL.on ? FHL.isFol(aNick, s.follow) : !!(s.follow || {})[aNick], rem = !!(s.aRem || {})[aNick], hasDrop = aNick === 'kosmo';
+        const fol = FHL.on ? FHL.isFol(aNick, s.follow) : !!(s.follow || {})[aNick], rem = !!(s.aRem || {})[aNick], hasDrop = !FHL.on && aNick === 'kosmo';
         return {
           artistOpen: !!s.artist, aNick, aIni: FHL.on && FHL.hasAv(aNick) ? '' : (aNick[0] || '?').toUpperCase(), aAv: AVC[aNick] || 'var(--c4A545C,#4A545C)', ...(() => { const tz = FHL.on ? FHL.tasteOf(aNick) : null, e = eqOf(tz ? tz.v : TASTE[aNick] || [7, 7, 7, 7]); return { aEqLine: e.line, aEqFill: e.fill, aEqPts: e.pts, aEqNote: FHL.on && !tz ? aNick + ' ещё никого не саундгудизил' : e.note }; })(), aBn: (FHL.on && FHL.bnOf(aNick, FHL.BN)) || (T.concat(X).find((t) => t.who === aNick) || {}).cover || (AVC[aNick] || 'var(--c4A545C,#4A545C)'), aZ: s.aUnder ? 4 : 6,
           aRole: pr[0], aStatus: pr[1], aTag: pr[2], aCount: own.length, aCountP: String(own.length).padStart(2, '0'),
@@ -2963,7 +2996,26 @@ class Component extends DCLogic {
 
 </script>
 <script>
-FH.mount(Component, document.getElementById('app'), document.getElementById('fh-tpl').textContent, function (app) { FHBOOT(app); FHL.boot(app); });
+/* мок-режим. Примерные данные (вымышленные ники, демки, биты, посты, уведомления) живут в коде только для просмотра макета
+   и включаются ТОЛЬКО вне Telegram и ТОЛЬКО явным адресом ?dev=1 — тогда сверху висит плашка «мок-режим».
+   Без ?dev=1 вне Telegram приложение не запускается: экран «открой в Telegram». В Telegram (есть initData) мок-режима нет. */
+(function () {
+  var W = window.Telegram && window.Telegram.WebApp;
+  var live = !!(W && W.initData);
+  var dev = !live && /[?&#]dev=1(?![\w])/.test(location.search + location.hash);
+  window.FHDEV = {
+    on: dev,
+    gate: function () {
+      var g = document.createElement('div'); g.className = 'fh-gate';
+      var t = document.createElement('div'); t.className = 'fh-gate-t'; t.textContent = 'feathaus живёт в Telegram';
+      var s = document.createElement('div'); s.className = 'fh-gate-s'; s.textContent = W && W.platform && W.platform !== 'unknown' ? 'открой приложение через кнопку бота — так оно узнает, что это ты' : 'открой бота feathaus в Telegram и нажми кнопку приложения';
+      g.appendChild(t); g.appendChild(s); document.body.appendChild(g);
+    }
+  };
+  if (dev) { var b = document.createElement('div'); b.className = 'fh-mock'; b.textContent = 'МОК-РЕЖИМ · примерные данные'; document.body.appendChild(b); }
+})();
+if (FHL.on || FHDEV.on) FH.mount(Component, document.getElementById('app'), document.getElementById('fh-tpl').textContent, function (app) { FHBOOT(app); FHL.boot(app); });
+else FHDEV.gate();
 </script>
 </body>
 </html>
